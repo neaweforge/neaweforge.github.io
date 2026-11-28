@@ -12,6 +12,14 @@ export interface Announcement {
 // dates are the dates the stores actually published the version.
 export const announcements: Announcement[] = [
   {
+    date: "2026-11-28",
+    title: { en: "Words & Hammers 1.0.2 is out", tr: "Words & Hammers 1.0.2 yayında" },
+    body: {
+      en: "The 1.0.2 update of Words & Hammers is out on the App Store and Play Store. It brings brand-new dialogs, Comfort Mode (first phase), Colorblind Mode and a light theme, and the play area is now ad-free. The new Terms of Service and Privacy Notice take effect with this version. For now it's available in Türkiye only.",
+      tr: "Words & Hammers'ın 1.0.2 güncellemesi App Store'da ve Play Store'da yayında. Yepyeni pencereler, Konfor Modu (ilk aşama), Renk Körü Modu ve açık tema geldi; oyun alanı artık reklamsız. Yeni Kullanım Koşulları ve Aydınlatma Metni bu sürümle yürürlükte. Şimdilik yalnızca Türkiye'de indirilebilir.",
+    },
+  },
+  {
     date: "2026-11-15",
     title: { en: "About progress resets", tr: "Kayıt sıfırlaması hakkında" },
     body: {

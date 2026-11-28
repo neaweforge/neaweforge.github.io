@@ -81,18 +81,22 @@ export function LegalDocView({ doc, lang, content }: LegalDocViewProps) {
   const labels = metaLabels[lang];
   const rootRef = useRef<HTMLDivElement>(null);
 
-  // Fill every email slot with the real mailto link once the page runs in a
-  // browser. The slots live inside dangerouslySetInnerHTML subtrees, which
-  // React never reconciles, so this DOM write persists across re-renders.
+  // Fill every empty email slot with the real mailto link once the page runs
+  // in a browser. No dependency array on purpose: React 19 rewrites a
+  // dangerouslySetInnerHTML subtree whenever this component re-renders (the
+  // {__html} object is new each time), even when the string is unchanged.
+  // A language switch or a click on the already open tab re-renders with the
+  // same `content`, so an effect keyed on it would not run again and the
+  // address would vanish. Only empty slots are touched.
   useEffect(() => {
-    const slots = rootRef.current?.querySelectorAll<HTMLSpanElement>(".email_slot");
+    const slots = rootRef.current?.querySelectorAll<HTMLSpanElement>(".email_slot:empty");
     slots?.forEach((slot) => {
       const link = document.createElement("a");
       link.href = mailtoHref();
       link.textContent = contactEmailAddress();
       slot.replaceChildren(link);
     });
-  }, [content]);
+  });
 
   return (
     <div className="legal_doc" ref={rootRef}>
