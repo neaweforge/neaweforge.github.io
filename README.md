@@ -18,7 +18,7 @@ Official developer hub for **Neawe Forge** — a brand-wide site for an independ
 
 ## Technology
 
-**React 19 + Vite 7 + TypeScript + React Router 8** (framework mode). Runs with `ssr:false` and a build-time `prerender()` — there is no server-side runtime, the output is entirely static HTML/CSS/JS. GitHub Pages serves that static output directly.
+**React 19 + Vite 8 + TypeScript + React Router 8** (framework mode). Runs with `ssr:false` and a build-time `prerender()` — there is no server-side runtime, the output is entirely static HTML/CSS/JS. GitHub Pages serves that static output directly.
 
 Deployment runs through GitHub Actions via `.github/workflows/deploy.yml`: every push to `main` triggers a build and publishes to GitHub Pages.
 
