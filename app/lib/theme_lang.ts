@@ -30,12 +30,7 @@ export function effectiveLang(lang: Lang, navigatorLanguage: string): "en" | "tr
   return navigatorLanguage.toLowerCase().startsWith("tr") ? "tr" : "en";
 }
 
-// ── External store ──
-// localStorage is the actual source of truth here, not React state, so the
-// provider subscribes to it through useSyncExternalStore rather than copying
-// it into state from an effect. readStoredTheme/readStoredLang double as the
-// snapshot getters: both return a plain string, so React's identity check
-// settles immediately instead of looping.
+// Neden: asıl kaynak localStorage'dır; React durumuna kopyalanmaz, useSyncExternalStore ile okunur.
 
 const listeners = new Set<() => void>();
 
@@ -58,15 +53,12 @@ export function storeTheme(next: Theme): void {
 
 export function storeLang(next: Lang): void {
   localStorage.setItem(LANG_KEY, next);
-  // Content visibility is keyed off html[lang] in base.css, not a body
-  // class — see the boot-script comment below for why.
+  // Kısıt: içeriğin görünürlüğü html[lang] değerine bağlıdır (base.css), body sınıfına değil.
   document.documentElement.lang = effectiveLang(next, navigator.language);
   emit();
 }
 
-// Prerender has no localStorage. These match the <html data-theme="auto"
-// lang="en"> baked into the static markup, so hydration starts from the same
-// values the server wrote and only then picks up the visitor's real choice.
+// Neden: ön derlemede localStorage yok; değerler statik <html> ile aynı ki hydration uyuşsun.
 export function serverTheme(): Theme {
   return "auto";
 }
@@ -75,18 +67,9 @@ export function serverLang(): Lang {
   return "auto";
 }
 
-/**
- * Inlined into <head> as a blocking script (see app/root.tsx) so the
- * previously-chosen theme/lang apply before first paint — no
- * hydration flash. Necessarily plain JS, not TS: it runs standalone
- * before any bundle loads, so it can't import from this module. Keep it
- * in sync by hand with the logic above if either ever changes.
- *
- * Only touches `document.documentElement` (the <html> tag) — this runs
- * while the browser is still parsing <head>, so `document.body` does not
- * exist yet. Lang-based content visibility is keyed off `html[lang]` in
- * base.css for exactly this reason, not a body class.
- */
+// Neden: <head> içinde ilk çizimden önce çalışır; kayıtlı tema ve dil titremeden uygulanır.
+// Kısıt: modülden import edemez, yukarıdaki mantıkla elle eş tutulur; <body> daha yoktur,
+// yalnızca <html> öğesine dokunur.
 export const themeLangBootScript = `(function () {
   var theme = localStorage.getItem(${JSON.stringify(THEME_KEY)}) || "auto";
   var lang = localStorage.getItem(${JSON.stringify(LANG_KEY)}) || "auto";

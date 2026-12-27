@@ -6,7 +6,7 @@
     "dev": "react-router dev",
     "build": "react-router build && node scripts/postbuild.mjs && node scripts/generate_sitemap.mjs",
     "typecheck": "react-router typegen && tsc",
-    "lint": "eslint ."
+    "lint": "eslint . && node scripts/check_comments.mjs"
   },
   "dependencies": {
     "isbot": "5.2.4",

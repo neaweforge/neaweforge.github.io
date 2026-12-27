@@ -1,8 +1,6 @@
 import type { LegalDoc } from "../legal_types";
 
-// Version 2.0, rewritten for the Words & Hammers 1.0.2 legal update. The
-// Turkish text governs; English is a translation. lastUpdated is the day the
-// text went live on the site, the same day as the app release.
+// Türkçe metin esastır, İngilizcesi çeviridir. lastUpdated metnin sitede yayına girdiği gündür.
 export const termsOfService: LegalDoc = {
   version: "2.0",
   developer: "Neawe Forge (Sait KAPLAN)",

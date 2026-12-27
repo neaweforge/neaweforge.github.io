@@ -1,22 +1,14 @@
 import type { Game } from "../data/games";
 import { absoluteUrl, gamePath, homePath } from "./paths";
 
-// Organization schema — describes the studio itself, not any one page.
-// Rendered from root.tsx's meta() so it's on every route, not just home.
-//
-// No `sameAs`: that property asserts profiles belonging to this
-// organization, and the studio has none. Personal accounts must never be
-// listed here — that would be a false statement about the entity. Add it
-// back if the studio ever opens its own accounts.
+// Kısıt: sameAs yok; stüdyonun kendi hesabı yok, kişisel hesap yazmak yanlış beyan olur.
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Neawe Forge",
     url: absoluteUrl(homePath),
-    // icon_512.png, not favicon.ico — Google's structured-data guidelines
-    // require a raster image (PNG/JPEG/WebP) for Organization's logo;
-    // .ico isn't a supported format there.
+    // Kısıt: Google bu alanda .ico kabul etmez.
     logo: absoluteUrl("/icon_512.png"),
   };
 }
@@ -39,11 +31,7 @@ interface SoftwareApplicationSchema {
   installUrl?: string;
 }
 
-// SoftwareApplication schema for one game — built entirely from games.ts
-// so it can never drift from what's actually on the page. Fields with no
-// backing data (installUrl before a store link exists, pricing that was
-// never entered) are omitted rather than guessed. `url` points at the
-// game's own page, which is the canonical address for the app.
+// Kısıt: yalnızca games.ts'teki veriyle kurulur; karşılığı olmayan alan tahmin edilmez, atlanır.
 export function softwareApplicationJsonLd(game: Game): SoftwareApplicationSchema {
   const schema: SoftwareApplicationSchema = {
     "@context": "https://schema.org",

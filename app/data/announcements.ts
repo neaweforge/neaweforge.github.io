@@ -1,15 +1,13 @@
 import type { LocalizedText } from "./games";
 
 export interface Announcement {
-  /** Publication date, YYYY-MM-DD. */
+  /** Yayım günü, YYYY-MM-DD. */
   date: string;
   title: LocalizedText;
   body: LocalizedText;
 }
 
-// Studio announcements shown on the home page, newest first. A new
-// announcement is one more entry at the top; nothing else changes. Release
-// dates are the dates the stores actually published the version.
+// En yenisi üstte. Sürüm duyurusunun tarihi mağazanın gerçek yayın günüdür.
 export const announcements: Announcement[] = [
   {
     date: "2026-11-28",

@@ -6,13 +6,8 @@ export function isLegalDocType(value: string): value is LegalDocType {
   return (legalDocTypes as readonly string[]).includes(value);
 }
 
-/**
- * One content block within a legal document section. Inline formatting
- * (`<strong>`, `<em>`, `<a>`) is kept as raw HTML on purpose — this is
- * developer-authored legal text, never user input, and re-modeling every
- * bold/italic/link span into structured segments would risk introducing
- * wording drift during a migration that must be word-for-word exact.
- */
+// Neden: biçim etiketleri ham HTML kalır; metin kelimesi kelimesine korunur ve yalnızca
+// geliştiricinin yazdığı metindir.
 export type LegalBlock =
   | { kind: "subtitle"; html: string }
   | { kind: "paragraph"; html: string }

@@ -1,25 +1,24 @@
 import { useSyncExternalStore, type ReactNode } from "react";
+import { commonCopy } from "../content/site_copy";
 import { contactEmailAddress, mailtoHref } from "../lib/contact";
+import { Localized } from "./localized";
 
 interface ContactEmailProps {
-  /** Pre-filled subject line for the mail client. */
+  /** E-posta uygulamasında hazır gelen konu satırı. */
   subject?: string;
   className?: string;
-  /** Link label. Defaults to the address itself once it's available. */
+  /** Bağlantının metni; verilmezse adresin kendisi. */
   children?: ReactNode;
 }
 
-// "Is this running in a browser yet?" as a store rather than an effect: the
-// snapshot simply differs between server and client, and it never changes
-// afterwards, so nothing ever needs to notify a subscriber.
+// Neden: değer yalnızca sunucu ile istemci arasında farklıdır, sonra hiç değişmez;
+// aboneye haber verilmez, effect de gerekmez.
 const neverChanges = () => () => {};
 const onClient = () => true;
 const onServer = () => false;
 
-// The address is assembled only after hydration. During prerender this
-// renders an anchor with no href and no address, so the static HTML that
-// crawlers and harvesters fetch never contains the email — real visitors get
-// the working link the moment the page scripts run.
+// Kısıt: adres yalnızca hydration sonrası birleşir, statik HTML'de bulunmaz.
+// bkz. NFDS neaweforgecom/nfsite_architecture.md → İLETİŞİM ADRESİNİN KORUNMASI (Aşama 4)
 export function ContactEmail({ subject, className, children }: ContactEmailProps) {
   const hydrated = useSyncExternalStore(neverChanges, onClient, onServer);
   const href = hydrated ? mailtoHref(subject) : undefined;
@@ -27,12 +26,7 @@ export function ContactEmail({ subject, className, children }: ContactEmailProps
 
   return (
     <a href={href} className={className}>
-      {children ?? address ?? (
-        <>
-          <span className="en_inline">Email</span>
-          <span className="tr_inline">E-posta</span>
-        </>
-      )}
+      {children ?? address ?? <Localized inline text={commonCopy.email} />}
     </a>
   );
 }

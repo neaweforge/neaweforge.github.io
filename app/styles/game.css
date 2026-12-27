@@ -1,7 +1,5 @@
-/* Game detail page — imported directly by game_page.tsx. The shared
-   .content wrapper on <main> already caps the reading width. */
+/* Oyun sayfası; game_page.tsx yükler. */
 
-.game_hero { margin-bottom: 48px; }
 .game_hero .back_link { margin: 0 0 20px; }
 .game_hero_title {
   font-family: var(--display);
@@ -18,8 +16,9 @@
   line-height: 1.5;
   margin-top: 10px;
 }
-.game_hero .kor_hatti_h { margin: 22px 0; }
 .game_hero_desc {
+  max-width: 640px;
+  margin: 0 auto;
   font-size: var(--fs-base);
   color: var(--text-soft);
   font-weight: 300;
@@ -36,10 +35,8 @@
   margin-bottom: 20px;
 }
 
-/* ══ FEATURES ══ */
-/* One column on phones, two from 560px. An odd card out (the third of
-   three today) spans the whole row instead of sitting alone in the left
-   column, so the block always closes as a full rectangle. */
+/* ══ ÖZELLİKLER ══ */
+/* Neden: tek kalan kart bütün satırı kaplar, blok dikdörtgen kapanır. */
 .feature_grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -70,17 +67,15 @@
   line-height: 1.7;
 }
 
-/* Store buttons: see components/store_buttons.tsx / styles/store_buttons.css. */
-
-/* ══ LEGAL ══ */
+/* ══ YASAL ══ */
 .legal_row {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
 }
 
-/* ══ TECH ══ */
-/* Voluntary AI disclosure under the tech chips (Game.aiUse). */
+/* ══ TEKNİK ══ */
+/* Gönüllü yapay zekâ notu (Game.aiUse). */
 .game_ai_note {
   margin-top: 20px;
   margin-bottom: 0;

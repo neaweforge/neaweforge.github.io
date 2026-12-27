@@ -3,20 +3,12 @@ import type { LocalizedText } from "../data/games";
 import { Localized } from "./localized";
 import "../styles/store_buttons.css";
 
-// Official store badges only. Both stores' brand rules forbid using their
-// icons on their own in marketing (Apple: "Use only the badge artwork
-// provided in these guidelines"; Google: "Don't use the icon in marketing
-// materials") and forbid altering a badge in any way (no recolouring,
-// cropping or rearranging). So the files in public/img/brand/ are the
-// untouched official downloads, one per language, and a store without a
-// link yet gets a plain-text "coming soon" line — never a greyed-out badge.
-// Apple asks for credit lines wherever the site gives legal notice; they
-// live in the footer (storeCopy.trademarks).
+// Kısıt: yalnızca mağazanın resmî rozet dosyası, değiştirilmeden. Bağlantısı olmayan mağaza
+// düz yazı olur, soluk rozet kullanılmaz.
+// bkz. NFDS neaweforgecom/nfsite_quick_context.md → KRİTİK KURALLAR
 type Store = "ios" | "android";
 
-// Intrinsic sizes of the official files, so the browser reserves the right
-// width before the image loads (CSS sets the height, the ratio comes from
-// these): Apple's SVG viewBoxes and Google's 646x250 PNGs.
+// Neden: resmî dosyaların kendi ölçüleri; görsel yüklenmeden tarayıcı doğru yeri ayırır.
 const badges: Record<Store, { src: LocalizedText; alt: LocalizedText; name: string; size: { en: [number, number]; tr: [number, number] } }> = {
   ios: {
     src: { en: "/img/brand/app_store_badge_en.svg", tr: "/img/brand/app_store_badge_tr.svg" },
@@ -50,8 +42,7 @@ function StoreBadge({ store, url }: { store: Store; url: string | null }) {
   );
 }
 
-// One badge pair, used identically on the home card and the game page:
-// App Store always left, Google Play always right.
+// Ana sayfa kartında ve oyun sayfasında aynı sıra: solda App Store, sağda Google Play.
 export function StoreButtons({ ios, android }: { ios: string | null; android: string | null }) {
   return (
     <div className="store_buttons">

@@ -6,9 +6,7 @@ import { GameGallery } from "./game_gallery";
 import { Localized } from "./localized";
 import { StoreButtons } from "./store_buttons";
 
-// Information order follows what a player needs first: what the game is,
-// what it looks like, where it's available. Tech stack lives on the game's
-// own page now, under its own "Technical details" heading.
+// Neden: sıra oyuncunun merakına göre: oyun ne, nasıl görünüyor, nereden indirilir.
 export function GameCard({ game }: { game: Game }) {
   return (
     <article className="game_card">

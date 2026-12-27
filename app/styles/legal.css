@@ -1,9 +1,9 @@
-/* Legal-doc-only styles — imported directly by legal_page.tsx, not by
-   root.tsx, since no other route needs these. */
-body { line-height: 1.75; }
+/* Yasal sayfalar; legal_page.tsx yükler. */
+/* Kısıt: yalnızca kendi sınıflarını hedefler; body ya da header yazılırsa sayfa değişince öteki sayfalara da bulaşır. */
+.legal_page { line-height: 1.75; }
 
-/* ── PAGE HEADER (brand/app name + doc-type subtitle) ── */
-header {
+/* ── SAYFA BAŞLIĞI ── */
+.legal_header {
   background: var(--surface);
   border-bottom: 3px solid var(--ember);
   padding: 48px 24px 40px;
@@ -17,7 +17,7 @@ header {
   font-weight: 700;
   margin-bottom: 14px;
 }
-header h1 {
+.legal_header h1 {
   font-family: var(--display);
   font-size: clamp(28px, 6vw, 52px);
   font-weight: 900;
@@ -37,15 +37,9 @@ header h1 {
   letter-spacing: .04em;
 }
 
-/* ── DOC TABS (switch between this app's Privacy Notice / Terms) ── */
-/* Exactly 2 tabs today (docTabs in legal_page.tsx) — they fit every real
-   viewport, so no horizontal scroll container is needed. overflow-x: auto
-   used to sit here as a narrow-screen safety net, but it made the bar
-   hijack vertical mouse-wheel scrolling into a 1-2px horizontal nudge
-   whenever the cursor hovered it (browsers route wheel input into a
-   horizontally-scrollable element under the cursor first) — visible as a
-   constant tiny shimmy. flex-wrap covers the same narrow-screen case
-   (stacks to two centered rows) without that side effect. */
+/* ── BELGE SEKMELERİ ── */
+/* Reddedilen: overflow-x: auto; bar fare tekerleğini çalıyor, sayfa kayarken titriyordu.
+   Dar ekranda flex-wrap yeter. */
 .tabs_nav {
   background: var(--surface);
   border-bottom: 1px solid var(--border2);
@@ -73,7 +67,7 @@ header h1 {
   border-bottom-color: var(--gold);
 }
 
-/* ── DOC HEADER (version/date/developer table + big colored title) ── */
+/* ── BELGE BAŞLIĞI ── */
 .doc_header {
   display: flex;
   justify-content: space-between;
@@ -109,15 +103,11 @@ header h1 {
 .doc_meta dt:first-child { margin-top: 0; }
 .doc_meta dd { margin: 0; }
 
-/* ── SECTIONS ── */
-/* Flat 44px between every section ignored how much content each one
-   actually holds — a one-paragraph clause got the same weight as one
-   built from a table plus three other blocks. .legal_section_heavy (set
-   by legal_doc_view.tsx based on the section's actual block count) gets
-   more breathing room; everything else gets less. */
+/* ── BÖLÜMLER ── */
+/* Neden: tablolu ya da listeli bölüm daha çok boşluk alır (legal_doc_view.tsx). */
 .legal_section { margin-bottom: 32px; }
 .legal_section_heavy { margin-bottom: 56px; }
-.section_title {
+.legal_section .section_title {
   font-family: var(--body);
   font-size: var(--fs-base);
   font-weight: 700;
@@ -158,7 +148,7 @@ header h1 {
 }
 .legal_section ul li::before { content: "—"; position: absolute; left: 0; color: var(--ember); font-weight: 700; }
 
-/* ── INFO BOX ── */
+/* ── BİLGİ KUTUSU ── */
 .info_box {
   background: var(--surface2);
   border-left: 3px solid var(--gold);
@@ -170,7 +160,7 @@ header h1 {
   font-style: italic;
 }
 
-/* ── WARN BOX ── */
+/* ── UYARI KUTUSU ── */
 .warn_box {
   background: var(--warn-bg);
   border-top: 1px solid var(--warn-br);
@@ -198,7 +188,7 @@ header h1 {
 }
 .warn_box p { color: var(--warn-text); font-size: var(--fs-sm); margin: 0; font-style: normal; }
 
-/* ── TABLE ── */
+/* ── TABLO ── */
 .legal_table {
   width: 100%;
   border-collapse: collapse;
@@ -229,10 +219,10 @@ header h1 {
   word-break: break-word;
 }
 .legal_table a { color: var(--gold); text-decoration: underline; }
-/* Filled in after hydration by legal_doc_view.tsx — see its email-slot note. */
+/* İçini hydration sonrası legal_doc_view.tsx doldurur. */
 .email_slot a { color: var(--gold); }
 
-/* ── BACK TO TOP ── */
+/* ── BAŞA DÖN ── */
 .back_to_top {
   display: inline-block;
   margin-top: 8px;
@@ -247,4 +237,35 @@ header h1 {
 @media (max-width: 600px) {
   .doc_header { flex-direction: column; align-items: flex-start; }
   .doc_meta { text-align: left; }
+}
+
+/* ── TELEFONDA TABLO ── */
+/* Neden: beş sütun telefonda kelimeleri harf harf böler; satır karta döner, sütun adı data-label ile gelir. */
+@media (max-width: 700px) {
+  .legal_table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .legal_table tbody,
+  .legal_table tr,
+  .legal_table td { display: block; width: 100%; }
+  .legal_table tr {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--ember);
+    padding: 6px 0;
+    margin-bottom: 12px;
+  }
+  .legal_table td { border-bottom: 0; padding: 6px 14px; }
+  .legal_table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ember);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
 }

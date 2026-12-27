@@ -11,8 +11,7 @@ import { buildMeta } from "../lib/seo";
 import { usePageTitle } from "../lib/use_page_title";
 import "../styles/home.css";
 
-// Just the name — the "Independent Game Studio" subtitle is already right
-// there in the hero badge, so it's noise in a browser tab.
+// Neden: stüdyo tanımı giriş bölümünde zaten yazıyor; sekmede yalnızca ad durur.
 const title = {
   en: "Neawe Forge",
   tr: "Neawe Forge",
@@ -22,9 +21,7 @@ const description = {
   tr: "Neawe Forge, eğlenceli, eğitici ve sade oyunlar yapan küçük, bağımsız bir stüdyo. İlk oyunumuz Words & Hammers, App Store'da ve Play Store'da.",
 };
 
-// Only the Organization schema (added by root) belongs here now — each
-// game's SoftwareApplication schema lives on that game's own page, which is
-// its canonical URL.
+// SoftwareApplication şeması burada değil, her oyunun kendi sayfasında.
 export function meta({ matches }: Route.MetaArgs) {
   return buildMeta({ matches, path: homePath, title: title.en, description: description.en });
 }
@@ -36,12 +33,11 @@ export default function Home() {
     <main id={mainContentId} tabIndex={-1}>
       <section className="hero">
         <img className="hero_emblem" src={brandEmblemLarge} alt="" width={200} height={200} fetchPriority="high" />
-        {/* The language classes carry their own display value, so they go on
-            an inner span — the badge's own inline-block layout stays here. */}
+        {/* Kısıt: dil sınıfları kendi display değerini taşır; rozetin yerleşimi için iç öğede durur. */}
         <div className="hero_badge">
           <Localized inline text={heroCopy.badge} />
         </div>
-        <h1>
+        <h1 className="hero_title">
           Neawe <span className="forge">Forge</span>
         </h1>
         <div className="kor_hatti_h" />
@@ -89,9 +85,7 @@ export default function Home() {
       <section id={homeSectionId.studio} className="section section_alt">
         <Localized as="div" className="section_eyebrow" text={studioCopy.eyebrow} />
         <Localized as="h2" className="section_title" text={studioCopy.title} />
-        <div className="studio_body">
-          <Localized className="studio_text" text={studioCopy.body} />
-        </div>
+        <Localized className="studio_text" text={studioCopy.body} />
       </section>
 
       <section id={homeSectionId.contact} className="section">

@@ -1,9 +1,7 @@
 import { games } from "../data/games";
-import type { LegalDoc, LegalDocType } from "./legal_types";
+import { legalDocTypes, type LegalDoc, type LegalDocType } from "./legal_types";
 import { privacyPolicy } from "./words_and_hammers/privacy_policy";
 import { termsOfService } from "./words_and_hammers/terms_of_service";
-
-export { isLegalDocType, type LegalDocType } from "./legal_types";
 
 export const legalContent: Record<string, Record<LegalDocType, LegalDoc>> = {
   words_and_hammers: {
@@ -12,21 +10,13 @@ export const legalContent: Record<string, Record<LegalDocType, LegalDoc>> = {
   },
 };
 
-const requiredDocTypes: readonly LegalDocType[] = ["privacy_policy", "terms_of_service"];
-
-/**
- * Every game in games.ts must have both legal docs in `legalContent`,
- * because react-router.config.ts's prerender() generates a real URL for
- * each one unconditionally. Without this check, a missing entry doesn't
- * fail the build — it silently ships a "Not found" page at a URL that
- * might already be submitted to an app store as the privacy policy link.
- * Call this from react-router.config.ts before returning prerender paths.
- */
+// Kısıt: her oyunun iki yasal belgesi de olmalı; eksikse derleme durur, mağazaya verilmiş
+// adreste "bulunamadı" sayfası yayımlanmaz. react-router.config.ts çağırır.
 export function assertLegalContentComplete(): void {
   const missing: string[] = [];
   for (const game of games) {
     const docs = legalContent[game.slug];
-    for (const docType of requiredDocTypes) {
+    for (const docType of legalDocTypes) {
       if (!docs || !docs[docType]) {
         missing.push(`${game.slug}/${docType}`);
       }

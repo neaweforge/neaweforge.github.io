@@ -6,11 +6,8 @@ footer {
   font-size: var(--fs-sm);
   letter-spacing: .02em;
 }
-/* Copyright left, contact right, both held inside the same 960px column the
-   rest of the site uses — the gutters stay, the two lines just stop
-   stacking. Wraps to two rows only when the viewport can't fit them. */
 .footer_inner {
-  max-width: 960px;
+  max-width: var(--content_inner);
   margin: 0 auto;
   line-height: 1.8;
   display: flex;
@@ -24,8 +21,7 @@ footer {
   text-decoration: none;
 }
 .footer_inner a:hover { color: var(--ember); text-decoration: underline; }
-/* Store trademark credit: its own full-width row under copyright and
-   contact, centred, small and quiet — legal notice, not content. */
+/* Mağazaların istediği marka satırı: kendi satırında, ortada ve sessiz. */
 .footer_trademarks {
   flex-basis: 100%;
   margin: 0;
@@ -33,4 +29,8 @@ footer {
   font-size: var(--fs-xs);
   line-height: 1.6;
   letter-spacing: 0;
+}
+
+@media (max-width: 480px) {
+  footer { padding-inline: 16px; }
 }

@@ -1,24 +1,11 @@
 import { useEffect, useRef } from "react";
 import type { LegalBlock, LegalDoc, LegalDocLanguageContent } from "../content/legal_types";
+import { legalPageCopy } from "../content/site_copy";
 import { contactEmailAddress, mailtoHref } from "../lib/contact";
 
-// This component renders LegalBlock.html via dangerouslySetInnerHTML.
-// That is only safe because every string it ever receives comes from our
-// own static source files under app/content/ (developer-authored legal
-// text, checked into git) — never from a user, a form, an API response,
-// or any other runtime source. If this component is ever reused for
-// content that isn't 100% developer-authored static data, it needs a
-// sanitizer first.
-
-const metaLabels = {
-  en: { version: "Version", lastUpdated: "Last updated", developer: "Developer", application: "Application" },
-  tr: { version: "Sürüm", lastUpdated: "Son güncelleme", developer: "Geliştirici", application: "Uygulama" },
-} as const;
-
-// The contact address arrives already replaced by empty placeholder spans
-// (content/legal_email_slots.ts, applied in the route's loader). The effect
-// in LegalDocView fills those in with a real mailto link once the page is
-// running in a browser.
+// Kısıt: dangerouslySetInnerHTML yalnızca app/content/ altındaki kendi metnimizle güvenlidir;
+// kullanıcı girdisi ya da API yanıtı gelecekse önce temizleyici (sanitizer) eklenir.
+// bkz. NFDS neaweforgecom/nfsite_quick_context.md → GÜVENLİK NOTU
 
 function LegalBlockView({ block }: { block: LegalBlock }) {
   switch (block.kind) {
@@ -52,7 +39,7 @@ function LegalBlockView({ block }: { block: LegalBlock }) {
             {block.rows.map((row, rowIndex) => (
               <tr key={rowIndex}>
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex} dangerouslySetInnerHTML={{ __html: cell }} />
+                  <td key={cellIndex} data-label={block.headers?.[cellIndex]} dangerouslySetInnerHTML={{ __html: cell }} />
                 ))}
               </tr>
             ))}
@@ -78,16 +65,11 @@ interface LegalDocViewProps {
 }
 
 export function LegalDocView({ doc, lang, content }: LegalDocViewProps) {
-  const labels = metaLabels[lang];
   const rootRef = useRef<HTMLDivElement>(null);
 
-  // Fill every empty email slot with the real mailto link once the page runs
-  // in a browser. No dependency array on purpose: React 19 rewrites a
-  // dangerouslySetInnerHTML subtree whenever this component re-renders (the
-  // {__html} object is new each time), even when the string is unchanged.
-  // A language switch or a click on the already open tab re-renders with the
-  // same `content`, so an effect keyed on it would not run again and the
-  // address would vanish. Only empty slots are touched.
+  // Kısıt: bağımlılık dizisi bilerek yok. React 19 her yeniden çizimde HTML'i baştan yazar,
+  // dil değişince adres silinirdi; yalnızca boş slotlar doldurulur.
+  // bkz. NFDS neaweforgecom/nfsite_architecture.md → İLETİŞİM ADRESİNİN KORUNMASI (Aşama 4)
   useEffect(() => {
     const slots = rootRef.current?.querySelectorAll<HTMLSpanElement>(".email_slot:empty");
     slots?.forEach((slot) => {
@@ -107,13 +89,13 @@ export function LegalDocView({ doc, lang, content }: LegalDocViewProps) {
           <span>{content.docTitleLine2}</span>
         </div>
         <dl className="doc_meta">
-          <dt>{labels.version}</dt>
+          <dt>{legalPageCopy.version[lang]}</dt>
           <dd>{doc.version}</dd>
-          <dt>{labels.lastUpdated}</dt>
+          <dt>{legalPageCopy.lastUpdated[lang]}</dt>
           <dd>{content.lastUpdated}</dd>
-          <dt>{labels.developer}</dt>
+          <dt>{legalPageCopy.developer[lang]}</dt>
           <dd>{doc.developer}</dd>
-          <dt>{labels.application}</dt>
+          <dt>{legalPageCopy.application[lang]}</dt>
           <dd>{doc.application}</dd>
         </dl>
       </div>

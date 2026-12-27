@@ -1,18 +1,19 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/legal_page";
 import { games } from "../data/games";
-import { legalContent, isLegalDocType, type LegalDocType } from "../content/legal_content";
+import { legalContent } from "../content/legal_content";
+import { isLegalDocType, legalDocTypes, type LegalDocType } from "../content/legal_types";
+import { commonCopy, legalDocNames, legalPageCopy } from "../content/site_copy";
 import { withEmailSlots } from "../content/legal_email_slots";
 import { LegalDocView } from "../components/legal_doc_view";
+import { Localized, bilingualLabel } from "../components/localized";
 import { legalPath, mainContentId, pathSegments } from "../lib/paths";
 import { buildMeta } from "../lib/seo";
 import { usePageTitle } from "../lib/use_page_title";
 import "../styles/legal.css";
 
-// routes.ts registers this module once per game and document type, so both
-// always resolve; a miss means routes.ts, games.ts and legal_content.ts
-// drifted apart, and the prerender fails loudly instead of shipping a
-// "Not found" page at a URL that may already be submitted to an app store.
+// Neden: belge bulunamazsa listeler ayrışmıştır; mağazaya verilmiş adreste boş sayfa
+// yayımlanmaz, derleme durur.
 export function loader({ request }: Route.LoaderArgs) {
   const [gameSlug = "", docSegment = ""] = pathSegments(request.url);
   const game = games.find((g) => g.slug === gameSlug);
@@ -21,14 +22,12 @@ export function loader({ request }: Route.LoaderArgs) {
   if (!game || !docType || !found) {
     throw new Error(`legal_page: no legal document for "${gameSlug}/${docSegment}" (routes.ts and legal_content.ts drifted apart).`);
   }
-  // Strip the contact address here rather than in the view — this return
-  // value is what ends up serialized in the prerendered HTML and _.data.
-  // See content/legal_email_slots.ts.
+  // Kısıt: adres görünümde değil burada ayıklanır; loader'ın dönüşü HTML'e ve _.data'ya yazılır.
+  // bkz. NFDS neaweforgecom/nfsite_architecture.md → İLETİŞİM ADRESİNİN KORUNMASI (Aşama 4)
   return { game, docType, doc: withEmailSlots(found) };
 }
 
-// Description templates, keyed by doc type rather than by game — a new
-// game's legal pages get a correct description for free, no new copy.
+// Açıklama belge türüne göre kurulur; yeni oyun ek metin istemez.
 function legalDescription(docType: LegalDocType, gameName: string): { en: string; tr: string } {
   if (docType === "privacy_policy") {
     return {
@@ -53,11 +52,6 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
   });
 }
 
-const docTabs: { docType: LegalDocType; en: string; tr: string }[] = [
-  { docType: "privacy_policy", en: "Privacy Notice", tr: "Aydınlatma Metni" },
-  { docType: "terms_of_service", en: "Terms of Service", tr: "Kullanım Koşulları" },
-];
-
 export default function LegalPage({ loaderData }: Route.ComponentProps) {
   const { game, docType, doc } = loaderData;
 
@@ -67,18 +61,13 @@ export default function LegalPage({ loaderData }: Route.ComponentProps) {
   });
 
   return (
-    <main id={mainContentId} tabIndex={-1}>
-      <header>
-        <div className="header_eyebrow en_content">Neawe Forge · Legal Documents</div>
-        <div className="header_eyebrow tr_content">Neawe Forge · Yasal Belgeler</div>
+    <main className="legal_page" id={mainContentId} tabIndex={-1}>
+      <header className="legal_header">
+        <Localized as="div" className="header_eyebrow" text={legalPageCopy.eyebrow} />
         <h1>
           {game.name}
-          {/* Visually the heading only ever shows the game name — the doc
-              type is already restated right below in .header_sub. This
-              hidden span just makes the *type* part of the <h1>'s
-              accessible name too ("Words & Hammers — Privacy Notice"),
-              since the visible .header_sub line is marked aria-hidden
-              below to avoid announcing the same words twice. */}
+          {/* Neden: belge türü <h1> öğesinin erişilebilir adına girer; görünen .header_sub
+              aynı şeyi iki kez okutmasın diye aria-hidden. */}
           <span className="sr_only en_content"> — {doc.en.headerSub}</span>
           <span className="sr_only tr_content"> — {doc.tr.headerSub}</span>
         </h1>
@@ -91,15 +80,15 @@ export default function LegalPage({ loaderData }: Route.ComponentProps) {
         </p>
       </header>
 
-      <nav className="tabs_nav" aria-label="Legal document tabs / Yasal belge sekmeleri">
-        {docTabs.map((tab) => (
+      <nav className="tabs_nav" aria-label={bilingualLabel(legalPageCopy.tabsLabel)}>
+        {legalDocTypes.map((tab) => (
           <Link
-            key={tab.docType}
-            className={`tab_btn${tab.docType === docType ? " active" : ""}`}
-            to={legalPath(game.slug, tab.docType)}
+            key={tab}
+            className={`tab_btn${tab === docType ? " active" : ""}`}
+            to={legalPath(game.slug, tab)}
+            aria-current={tab === docType ? "page" : undefined}
           >
-            <span className="en_inline">{tab.en}</span>
-            <span className="tr_inline">{tab.tr}</span>
+            <Localized inline text={legalDocNames[tab]} />
           </Link>
         ))}
       </nav>
@@ -112,12 +101,7 @@ export default function LegalPage({ loaderData }: Route.ComponentProps) {
           <LegalDocView doc={doc} lang="tr" content={doc.tr} />
         </div>
         <a className="back_to_top" href="#top">
-          <span className="en_inline">
-            <span aria-hidden="true">↑</span> Back to top
-          </span>
-          <span className="tr_inline">
-            <span aria-hidden="true">↑</span> Başa dön
-          </span>
+          <Localized inline text={commonCopy.backToTop} before={<><span aria-hidden="true">↑</span> </>} />
         </a>
       </div>
     </main>

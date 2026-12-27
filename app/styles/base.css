@@ -1,6 +1,10 @@
-/* ══ RESET & BASE TYPOGRAPHY ══ */
+/* ══ SIFIRLAMA VE TEMEL YAZI ══ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* Neden: sabit bar ekranın üstünü kaplar; #bölüm atlamaları onun altında durur (--nav_height). */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav_height);
+}
 body {
   background: var(--bg);
   color: var(--text);
@@ -8,13 +12,8 @@ body {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   transition: background .25s, color .25s;
-  /* Sticky footer: body is the flex column, <main> is the one growing
-     item, so short pages (404) pin the footer to the viewport
-     bottom instead of leaving it stranded mid-screen. 100vh first for
-     browsers without dvh support, 100dvh after — mobile browsers resize
-     their address bar without firing a real viewport resize, and 100vh
-     alone measures the tall state, leaving a gap under the footer once
-     the bar collapses. */
+  /* Neden: <main> büyür, kısa sayfada alt bilgi ekranın dibinde kalır. 100dvh adres çubuğu
+     kapanınca da doğru ölçer; 100vh, dvh bilmeyen tarayıcı için yedektir. */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -23,10 +22,8 @@ body {
 
 main { flex: 1; }
 
-/* ══ LANG VISIBILITY ══ */
-/* Keyed off <html lang="…">, not a body class — the boot script (see
-   app/lib/theme_lang.ts) sets documentElement.lang before <body> even
-   exists, so this must not depend on anything body-related. */
+/* ══ DİL GÖRÜNÜRLÜĞÜ ══ */
+/* Kısıt: html[lang] değerine bağlı; açılış betiği çalışırken <body> daha yoktur (lib/theme_lang.ts). */
 .en_content { display: block; }
 .tr_content { display: none; }
 html[lang="tr"] .en_content { display: none; }
@@ -36,10 +33,8 @@ html[lang="tr"] .tr_content { display: block; }
 html[lang="tr"] .en_inline { display: none; }
 html[lang="tr"] .tr_inline { display: inline; }
 
-/* ══ ACCESSIBILITY UTILITIES ══ */
-/* Present for assistive tech, invisible on screen — for text that needs to
-   be part of an element's accessible name without changing its visual
-   layout (e.g. appending a legal doc's type to its <h1>). */
+/* ══ ERİŞİLEBİLİRLİK ══ */
+/* Ekranda görünmez, ekran okuyucu okur. */
 .sr_only {
   position: absolute;
   width: 1px;
@@ -47,14 +42,12 @@ html[lang="tr"] .tr_inline { display: inline; }
   margin: -1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
-/* Off-screen via transform, not display:none — the latter would make the
-   link unfocusable, defeating the point. Revealed on :focus so keyboard
-   users see it; mouse/touch users never do. */
+/* Kısıt: ekran dışına transform ile çıkar; display: none odaklanmayı engellerdi. */
 .skip_link {
   position: absolute;
   top: 0;
@@ -74,17 +67,12 @@ html[lang="tr"] .tr_inline { display: inline; }
 .skip_link:focus {
   transform: translateY(0);
 }
-/* The skip link itself was the visible focus cue; an outline around the
-   full-height <main> it jumps to would just be visual noise, not new
-   information. */
+/* Neden: odak atlama bağlantısında zaten göründü; bütün <main> öğesini saran çerçeve gürültü olur. */
 #main_content:focus {
   outline: none;
 }
 
-/* Single global switch for motion sensitivity — every transition/animation
-   on the site collapses to near-zero and smooth scrolling becomes instant.
-   Near-zero rather than literally 0 so nothing that waits on a
-   transitionend event silently breaks. */
+/* Neden: hareket azaltma tek yerden; süre sıfır değil ki transitionend bekleyen kod bozulmasın. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

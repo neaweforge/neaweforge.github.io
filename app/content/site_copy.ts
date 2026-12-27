@@ -1,17 +1,31 @@
 import type { LocalizedText } from "../data/games";
+import type { LegalDocType } from "./legal_types";
 
-// Every piece of home/nav/footer copy, EN and TR side by side. Components
-// render these through <Localized>; nothing user-facing is written inline
-// in JSX, so the two languages can't drift apart and a later move to
-// per-language URLs is a data change, not a rewrite.
+// Kısıt: arayüz metni JSX'e yazılmaz; iki dil yan yana burada durur, <Localized> çizer.
+
+export const commonCopy = {
+  skipToContent: { en: "Skip to content", tr: "İçeriğe geç" },
+  email: { en: "Email", tr: "E-posta" },
+  backToTop: { en: "Back to top", tr: "Başa dön" },
+} satisfies Record<string, LocalizedText>;
 
 export const navCopy = {
   games: { en: "Games", tr: "Oyunlar" },
-  // "News" rather than "Announcements": the desktop bar has little width to
-  // spare in English (see nav.css), and the long word would eat it.
+  // Neden: masaüstü barında İngilizce için yer az; "Announcements" yerine kısa "News".
   announcements: { en: "News", tr: "Duyurular" },
   studio: { en: "Studio", tr: "Stüdyo" },
   contact: { en: "Contact", tr: "İletişim" },
+  mainLabel: { en: "Main navigation", tr: "Ana gezinme" },
+  menuLabel: { en: "Menu", tr: "Menü" },
+} satisfies Record<string, LocalizedText>;
+
+export const settingsCopy = {
+  language: { en: "Language", tr: "Dil" },
+  theme: { en: "Theme", tr: "Tema" },
+  autoLang: { en: "Browser language", tr: "Tarayıcının dili" },
+  autoTheme: { en: "Device theme", tr: "Cihazın teması" },
+  dark: { en: "Dark", tr: "Koyu" },
+  light: { en: "Light", tr: "Açık" },
 } satisfies Record<string, LocalizedText>;
 
 export const heroCopy = {
@@ -47,12 +61,32 @@ export const gamePageCopy = {
     en: "You can find the game's legal documents here.",
     tr: "Oyunun yasal belgelerine buradan ulaşabilirsin.",
   },
-  privacyPolicy: { en: "Privacy Notice", tr: "Aydınlatma Metni" },
-  termsOfService: { en: "Terms of Service", tr: "Kullanım Koşulları" },
   techDetailsTitle: { en: "Technical details", tr: "Teknik ayrıntılar" },
 } satisfies Record<string, LocalizedText>;
 
+export const legalDocNames: Record<LegalDocType, LocalizedText> = {
+  privacy_policy: { en: "Privacy Notice", tr: "Aydınlatma Metni" },
+  terms_of_service: { en: "Terms of Service", tr: "Kullanım Koşulları" },
+};
+
+export const legalPageCopy = {
+  eyebrow: { en: "Neawe Forge · Legal Documents", tr: "Neawe Forge · Yasal Belgeler" },
+  tabsLabel: { en: "Legal document tabs", tr: "Yasal belge sekmeleri" },
+  version: { en: "Version", tr: "Sürüm" },
+  lastUpdated: { en: "Last updated", tr: "Son güncelleme" },
+  developer: { en: "Developer", tr: "Geliştirici" },
+  application: { en: "Application", tr: "Uygulama" },
+} satisfies Record<string, LocalizedText>;
+
+export const notFoundCopy = {
+  title: { en: "404 — Page not found", tr: "404 — Sayfa bulunamadı" },
+  homePage: { en: "Home page", tr: "Ana sayfa" },
+} satisfies Record<string, LocalizedText>;
+
 export const galleryCopy = {
+  stripLabel: { en: "Screenshots", tr: "Ekran görüntüleri" },
+  pagesLabel: { en: "Screenshot pages", tr: "Ekran görüntüsü sayfaları" },
+  dialogLabel: { en: "Enlarged screenshot", tr: "Büyütülmüş ekran görüntüsü" },
   previous: { en: "Previous screenshot", tr: "Önceki ekran görüntüsü" },
   next: { en: "Next screenshot", tr: "Sonraki ekran görüntüsü" },
   enlarge: { en: "Enlarge screenshot", tr: "Ekran görüntüsünü büyüt" },
@@ -83,9 +117,7 @@ export const contactCopy = {
   emailCta: { en: "Email us", tr: "E-posta gönder" },
 } satisfies Record<string, LocalizedText>;
 
-// Store badge alt texts mirror the official badge wording; the trademark
-// line is the credit Apple asks for wherever a site gives legal notice when
-// its badge is used (Google's line sits beside it for the same reason).
+// Kısıt: alt metinler resmî rozetin yazısıdır; marka satırını mağazalar rozetle birlikte ister.
 export const storeCopy = {
   appStoreBadge: { en: "Download on the App Store", tr: "App Store'dan İndirin" },
   googlePlayBadge: { en: "Get it on Google Play", tr: "Google Play'den indirin" },

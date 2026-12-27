@@ -1,103 +1,138 @@
-# neaweforge.com
+# 🔥 neaweforge.com
 
-Official developer hub for **Neawe Forge** — a brand-wide site for an independent mobile game studio, covering studio introduction, game pages, and legal documents.
+**Neawe Forge'un resmî sitesi: stüdyo, oyunlar ve yasal belgeler.**
 
-🌐 **Live site:** [https://neaweforge.com](https://neaweforge.com)
+[English summary](#-english)
 
----
-
-## What's on the Site
-
-- **Studio introduction** — who Neawe Forge is and what it builds (home page)
-- **Games** — a showcase of released and in-development games
-- **Legal center** — privacy notice and terms of service for each app
-
-**English / Turkish** language switching and **dark / light / auto** theme selection are both supported.
+![Site](https://img.shields.io/badge/site-neaweforge.com-f2822e)
+![Yayın](https://img.shields.io/badge/yay%C4%B1n-GitHub%20Pages-0F1923)
+![Lisans](https://img.shields.io/badge/lisans-%C3%B6zel-red)
 
 ---
 
-## Technology
+## ⚖️ Lisans
 
-**React 19 + Vite 8 + TypeScript + React Router 8** (framework mode). Runs with `ssr:false` and a build-time `prerender()` — there is no server-side runtime, the output is entirely static HTML/CSS/JS. GitHub Pages serves that static output directly.
+**Telif hakkı © 2026 Sait Kaplan / Neawe Forge. Bütün hakları saklıdır.**
 
-Deployment runs through GitHub Actions via `.github/workflows/deploy.yml`: every push to `main` triggers a build and publishes to GitHub Pages.
+Bu proje açık kaynak **değildir**. Repoyu görmek ya da klonlamak, herhangi bir parçasını kullanma, kopyalama, değiştirme, dağıtma ya da sahiplenme hakkı **vermez**. Tam metin: [`LICENSE`](./LICENSE).
 
 ---
 
-## Structure
+## 🌐 Nedir?
+
+Neawe Forge'u ve oyunlarını tanıtan, iki dilli, tamamen statik bir site: [neaweforge.com](https://neaweforge.com).
+
+| Sayfa | Adres |
+| --- | --- |
+| Ana sayfa | [`/`](https://neaweforge.com/) |
+| Oyun | [`/words_and_hammers/`](https://neaweforge.com/words_and_hammers/) |
+| Aydınlatma Metni | [`/words_and_hammers/privacy_policy/`](https://neaweforge.com/words_and_hammers/privacy_policy/) |
+| Kullanım Koşulları | [`/words_and_hammers/terms_of_service/`](https://neaweforge.com/words_and_hammers/terms_of_service/) |
+
+Yasal belgelerin adresleri mağaza kayıtlarında yazılıdır, değiştirilmez.
+
+---
+
+## ✨ Özellikler
+
+- **Ana sayfa:** oyunlar, duyurular, stüdyo ve iletişim.
+- **Oyun sayfası:** ekran görüntüsü galerisi, özellikler, resmî mağaza rozetleri, yasal belgeler.
+- **Dil ve tema:** Türkçe ve İngilizce; koyu, açık ya da cihazın ayarı.
+- **Gizlilik:** yazı tipleri siteden sunulur, dışarıdan kaynak yüklenmez.
+
+---
+
+## 🧱 Teknoloji
+
+Paketlerin sürümleri [`package.json`](./package.json) dosyasındadır.
+
+| Katman | Seçim |
+| --- | --- |
+| Arayüz | **React** · **TypeScript** |
+| Yönlendirme | **React Router** (framework mode), `ssr: false` ve ön derleme |
+| Derleme | **Vite** |
+| Yayın | **GitHub Actions** ve **GitHub Pages** |
+
+Çalışan bir sunucu yoktur: derleme her sayfayı gerçek bir HTML dosyası olarak üretir.
+
+---
+
+## 🗂️ Klasörler
 
 ```text
 app/
-  root.tsx                    ← <html>/<body> shell, boot script, global style imports
-  routes.ts                   ← Route definitions: one literal route per real page, generated from games.ts; every unknown URL reaches the 404
-  routes/
-    home.tsx                  ← Home page (hero, games, news, studio, contact)
-    game_page.tsx              ← A game's own page (/<slug>/)
-    legal_page.tsx             ← Every game's legal docs (/<slug>/<doc_type>/)
-    not_found.tsx               ← 404
-  components/                 ← Nav, Footer, GameCard, settings panel, legal doc renderer
-  data/
-    games.ts                  ← Single source of truth for games — adding a game needs no route/prerender changes
-    announcements.ts          ← Dated studio announcements shown on the home page, newest first — a new one is one entry
-  content/
-    legal_types.ts             ← Legal content types
-    legal_content.ts            ← Maps games.ts to legal content; the build fails if a game is missing content
-    words_and_hammers/         ← Each game's own folder with EN+TR legal text
-  lib/
-    paths.ts                  ← Every internal URL and route id is generated from this one place
-    format_date.ts             ← Announcement dates in EN and TR from fixed month names (no Intl, so prerender and hydration match)
-    site_config.ts             ← Contact address
-    contact.ts                 ← Builds the contact address at runtime so it never ships in the static HTML
-    theme_lang.ts / theme_lang_context.tsx  ← Theme/language state + localStorage
-  styles/                     ← Per-page/component CSS, snake_case
-public/
-  CNAME, .nojekyll
-  favicon.ico, apple_touch_icon.png, icon_192.png, icon_512.png, og_image.png
-  img/brand/                  ← Emblem renders (WebP) used in the nav and hero
-  site_manifest.json          ← Name/icon for Android "add to home screen" — not a PWA, no service worker
-scripts/
-  postbuild.mjs                ← Post-build: copies 404.html, verifies CNAME/.nojekyll, removes unused files
+├─ root.tsx        sayfa iskeleti, açılış betiği, ortak stiller
+├─ routes.ts       route'lar; games.ts dosyasından üretilir
+├─ routes/         ana sayfa, oyun sayfası, yasal sayfa, 404
+├─ components/     üst bar, alt bilgi, oyun kartı, galeri, rozetler, yasal belge
+├─ content/        arayüz metinleri ve yasal belgeler, TR ve EN
+├─ data/           oyunlar ve duyurular; ikisinin de tek kaynağı
+├─ fonts/          Cinzel, Jost ve lisansları
+├─ lib/            adresler, dil ve tema, meta etiketleri, iletişim
+└─ styles/         sayfa ve bileşen stilleri; değerler tokens.css dosyasında
+public/            olduğu gibi yayımlanan dosyalar: görseller, ikonlar, CNAME
+scripts/           derleme sonrası işler (404.html, sitemap.xml) ve yorum bekçisi
 ```
 
-### Game URLs
-
-Each app is defined by a `slug` in `app/data/games.ts`; its pages are generated automatically:
-
-| Page | URL |
-| --- | --- |
-| Game | `https://neaweforge.com/words_and_hammers/` |
-| Privacy Notice | `https://neaweforge.com/words_and_hammers/privacy_policy/` |
-| Terms of Service | `https://neaweforge.com/words_and_hammers/terms_of_service/` |
-
-The two legal URLs are registered with the app stores and must keep working exactly as they are. The game page sits one level above them on its own route, so adding it left them untouched. Routes are literal (no `:gameSlug` catch-all): a dynamic segment would also match unknown addresses, including the prerendered `/404`, and GitHub Pages would serve a "game not found" page instead of the real 404.
-
-### Adding a New Game
-
-1. Add a new `Game` entry to `app/data/games.ts` (slug, name, package id, description, tech badges, store links, screenshots)
-2. Create `app/content/<slug>/privacy_policy.ts` and `terms_of_service.ts`, and register them in `app/content/legal_content.ts`
-3. That's it — routes, prerender paths, and the home page's game card are generated automatically. If a game is missing an entry in `legal_content.ts`, the build fails instead of silently publishing an empty page.
+Projenin kılavuzu (mimari, kurallar, kurulum) bu repoda değil, NFDS reposunun `neaweforgecom/` klasöründedir.
 
 ---
 
-## Running Locally
+## 🚀 Başlangıç
+
+**Gerekenler:** Node.js ve npm. Yayında kullanılan Node sürümü [`deploy.yml`](./.github/workflows/deploy.yml) → `node-version` satırındadır.
 
 ```bash
-npm install   # first time only
-npm run dev   # http://localhost:5173 — binds to localhost only
+npm install         # ilk kurulumda
+npm run dev         # http://localhost:5173, yalnızca bu bilgisayardan açılır
+npm run typecheck   # tip denetimi
+npm run lint        # ESLint ve yorum bekçisi
+npm run build       # yayına giden dosyalar: build/client/
 ```
 
-Other commands:
+### Yeni Oyun
 
-```bash
-npm run build       # production build (build/client/)
-npm run typecheck   # React Router type generation + tsc
-npm run lint        # ESLint (flat config, eslint.config.js)
-```
+1. `app/data/games.ts` dosyasına oyunun kaydı eklenir.
+2. `app/content/<slug>/` klasöründe `privacy_policy.ts` ve `terms_of_service.ts` yazılır, `app/content/legal_content.ts` dosyasına bağlanır.
 
-CI runs `typecheck` and `lint` before `build`, so a type or lint error stops the deploy. `build` does not typecheck on its own — Vite strips types without checking them.
+Adresler, ana sayfadaki kart ve site haritası kendiliğinden oluşur. Yasal belgesi eksik oyun derlemeyi durdurur.
+
+### Yeni Duyuru
+
+`app/data/announcements.ts` dosyasının en üstüne tek kayıt eklenir.
 
 ---
 
-## Contact
+## 📦 Yayın
 
-📧 [support@neaweforge.com](mailto:support@neaweforge.com)
+`main` dalına her push siteyi yayımlar: tip denetimi, lint, derleme, GitHub Pages. İlk ikisinden biri hata verirse yayın durur.
+
+---
+
+## 🔐 Güvenlik
+
+- Repoda sır bulunmaz; site ortam değişkeni okumaz.
+- Açık bulan, issue açmadan [support@neaweforge.com](mailto:support@neaweforge.com) adresine yazar.
+
+---
+
+## 👤 Künye
+
+**Geliştirici** · Sait Kaplan  
+**Stüdyo** · [Neawe Forge](https://github.com/neaweforge)
+
+**Kaynaklar** ·
+[React](https://react.dev) ·
+[React Router](https://reactrouter.com) ·
+[Vite](https://vite.dev) ·
+[Cinzel ve Jost](./app/fonts)
+
+---
+
+## 🌍 English
+
+**neaweforge.com** is the official website of Neawe Forge, an independent game studio: a fully static, bilingual (Turkish and English) site built with React, TypeScript, React Router and Vite, and published on GitHub Pages.
+
+**License:** Copyright © 2026 Sait Kaplan / Neawe Forge. All rights reserved. This is **not** an open-source project: viewing or cloning this repository grants no right to use, copy, modify or redistribute any part of it. Full terms in [`LICENSE`](./LICENSE).
+
+**Run:** `npm install`, then `npm run dev`.

@@ -1,13 +1,13 @@
+import { commonCopy } from "../content/site_copy";
 import { mainContentId } from "../lib/paths";
+import { Localized } from "./localized";
 
-// Must be the first focusable element in the document — rendered before
-// <Nav> in root.tsx's body. Off-screen via transform (not display:none,
-// which would make it unfocusable) until it receives keyboard focus.
+// Kısıt: belgedeki ilk odaklanabilir öğe olmalı (root.tsx'te Nav'dan önce). Ekran dışına
+// transform ile çıkar; display: none odaklanmayı engellerdi.
 export function SkipLink() {
   return (
     <a href={`#${mainContentId}`} className="skip_link">
-      <span className="en_inline">Skip to content</span>
-      <span className="tr_inline">İçeriğe geç</span>
+      <Localized inline text={commonCopy.skipToContent} />
     </a>
   );
 }

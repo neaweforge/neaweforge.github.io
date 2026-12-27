@@ -1,20 +1,8 @@
 import { useEffect, type RefObject } from "react";
 
-// Click-and-drag horizontal scrolling for a mouse pointer: press on the
-// element and move to pan it. Touch and pen already pan the element
-// natively, so those pointer types are left untouched.
-//
-// Pointer capture is only taken once the pointer has actually moved a few
-// pixels, not on pointerdown itself. Capturing immediately on press used to
-// redirect the click that follows a plain (no-movement) press away from
-// whatever frame button was underneath it — on mouse, clicking a screenshot
-// to open the lightbox silently did nothing, while touch (never captured
-// here) worked fine. Delaying capture to the first real move keeps a
-// stationary click landing on its actual target.
-//
-// The listeners are attached in an effect, so during prerender the element
-// is just a plain overflow scroller; drag panning switches on at hydration
-// with no visual change.
+// Neden: yalnızca fare için; dokunma ve kalem zaten kendiliğinden kaydırır. İşaretçi ancak
+// birkaç piksel hareketten sonra yakalanır, yoksa düz tıklama kareye ulaşmaz.
+// bkz. NFDS neaweforgecom/nfsite_architecture.md → OYUN VİTRİNİ — EKRAN GÖRÜNTÜSÜ GALERİSİ
 export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>): void {
   useEffect(() => {
     const el = ref.current;
@@ -55,8 +43,7 @@ export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>): 
       if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
     };
 
-    // The browser's native image drag would otherwise hijack the gesture
-    // the moment the pointer leaves the press point.
+    // Kısıt: tarayıcının kendi görsel sürüklemesi hareketi çalar.
     const onDragStart = (e: DragEvent) => e.preventDefault();
 
     el.addEventListener("pointerdown", onPointerDown);

@@ -1,9 +1,8 @@
-/* Shared comfortable-reading-width wrapper — every route's <main> (or, for
-   pages with a full-bleed header like legal docs, the text-content div
-   inside <main>) should use this. This is what was missing site-wide:
-   text was flush against the viewport edge on every page. */
+/* Kısıt: <main>, body içinde flex öğesidir ve auto kenar esnemeyi kapatır; width: 100% olmazsa
+   genişliği galeri şeridi belirler, telefonda sayfa 800px olur. */
 .content {
-  max-width: 800px;
+  width: 100%;
+  max-width: var(--content_width);
   margin: 0 auto;
   padding: 52px 24px 80px;
 }
@@ -12,17 +11,13 @@
   .content { padding: 40px 16px 60px; }
 }
 
-/* ══ SECTION SCAFFOLD ══ */
-/* Shared by any full-content page's in-page sections (home's Games block
-   today). Not used by legal pages, which have their own
-   header/doc-* system. */
+/* ══ BÖLÜM İSKELETİ ══ */
 .section {
-  max-width: 960px;
+  max-width: var(--content_width);
   margin: 0 auto;
   padding: 80px 24px;
 }
-/* Eyebrow + title pair. The eyebrow is one of the few places uppercase is
-   still used — it's a label, not a heading. */
+/* Kısıt: büyük harf yalnızca etiketlerde kullanılır; bu bir başlık değil. */
 .section_eyebrow {
   font-size: var(--fs-xs);
   letter-spacing: .2em;
@@ -46,13 +41,20 @@
   .section { padding: 56px 16px; }
 }
 
-/* ══ BACK LINK ══ */
-/* Same treatment as legal.css's .back_to_top — kept as a separate rule
-   since this one lives in a globally-imported file and back_to_top is
-   scoped to legal pages only. */
+/* ══ SAYFA BULUNAMADI ══ */
+.not_found_title {
+  font-family: var(--display);
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+/* ══ GERİ BAĞLANTISI ══ */
 .back_link {
   display: inline-block;
   margin-top: 8px;
+  padding-block: 6px;
   font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: .02em;
@@ -61,21 +63,44 @@
 }
 .back_link:hover { color: var(--ember); }
 
-/* ══ "KOR HATTI" (EMBER SEAM) ══ */
-/* The one recurring signature accent — a 2px flame→bronze gradient line.
-   Apply only at a page's single biggest visual moment; see the token
-   comment in tokens.css. The vertical variant has no class of its own:
-   its only user paints --kor-hatti-v onto a pseudo-element it already
-   has (legal.css's .warn_box::before). */
+/* ══ KOR HATTI ══ */
+/* Kısıt: imza çizgisi yalnızca sayfanın en büyük görsel anında kullanılır. */
 .kor_hatti_h {
   width: 48px;
   height: 2px;
   background: var(--kor-hatti);
 }
 
-/* ══ SHARED CONTROLS ══ */
-/* Buttons, text links and tech chips appear on more than one route, so
-   they live in this globally-imported file rather than a page's own. */
+/* ══ SAYFA GİRİŞİ ══ */
+/* Neden: ana sayfa ile oyun sayfasının başlığı aynı tasarım dilinde; ortak durursa ayrışmaz. */
+.hero {
+  background: var(--surface);
+  border-bottom: 3px solid var(--ember);
+  padding: 56px 16px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Neden: ızgara yalnızca doku; daha belirgin olursa sayfa terminale benzer. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: .14;
+  pointer-events: none;
+}
+.hero > * { position: relative; }
+.hero .kor_hatti_h { margin: 20px auto; }
+@media (min-width: 760px) {
+  .hero { padding: 88px 24px 72px; }
+}
+
+/* ══ ORTAK DENETİMLER ══ */
+/* Neden: birden çok sayfada kullanılır; tek sayfanın CSS dosyasında dursa ötekinde stilsiz kalırdı. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -111,6 +136,7 @@
 }
 .text_link {
   display: inline-block;
+  padding-block: 6px;
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--ember);

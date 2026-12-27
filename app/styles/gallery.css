@@ -1,32 +1,19 @@
-/* Screenshot gallery — imported by components/game_gallery.tsx so the
-   styles travel with the component to every page that renders it. */
+/* game_gallery.tsx yükler; galerinin çizildiği her sayfaya stili de gider. */
 
-/* ══ GALLERY ══ */
-/* min-width: 0 is load-bearing: as a grid item this box defaults to
-   min-width: auto, which refuses to shrink below the strip's full content
-   width. Without it the strip never gets a scrollable overflow — it just
-   grows past the card and gets clipped by .game_card's overflow: hidden,
-   so nothing scrolls and the arrows do nothing. */
+/* ══ GALERİ ══ */
+/* Kısıt: min-width: 0 şart; olmazsa şerit kaymak yerine kartı aşar ve kırpılır.
+   bkz. NFDS neaweforgecom/nfsite_architecture.md → İKİ SESSİZ TUZAK — İKİSİ DE GERÇEK HATAYA YOL AÇTI */
 .gallery {
   position: relative;
   min-width: 0;
 }
-/* Frames are buttons (click to enlarge). `position: relative` on the strip
-   makes each frame's offsetLeft relative to the strip, which the arrow /
-   dot navigation in game_gallery.tsx relies on. */
 .game_shot_strip {
   position: relative;
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  /* Deliberately no scroll-snap. Frames are much narrower than the strip, so
-     most frames' snap positions sit past the maximum scroll offset; the snap
-     engine then overrode every programmatic scrollTo (pulling it to an
-     unreachable snap point and, with smooth behavior, back to zero), which
-     left the arrows and dots doing nothing. Native momentum scrolling on
-     touch is unaffected. */
+  /* Reddedilen: scroll-snap; kareler dar, snap noktaları erişilemez kalıyor, oklar çalışmıyordu. */
   padding-bottom: 10px;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--border2) transparent;
   cursor: grab;
@@ -40,7 +27,8 @@
 .game_shot_strip.is_dragging { cursor: grabbing; }
 .game_shot_frame {
   flex: 0 0 auto;
-  width: clamp(150px, 44vw, 185px);
+  /* Ölçüm: 174px genişlikte beş görüntü oyun sayfasının 912px sütununa sığar. */
+  width: clamp(150px, 44vw, 174px);
   aspect-ratio: 390 / 844;
   background: var(--surface3);
   border: 1px solid var(--border2);
@@ -60,8 +48,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Kill the native image drag so it can't hijack the click-and-drag pan
-     (dragstart is also preventDefault'd in useDragScroll). */
+  /* Kısıt: tarayıcının kendi görsel sürüklemesi fareyle kaydırmayı çalar (use_drag_scroll.ts). */
   -webkit-user-drag: none;
   user-select: none;
   pointer-events: none;
@@ -90,6 +77,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 36px;
   margin-top: 6px;
 }
 .gallery_arrow {
@@ -120,7 +108,7 @@
   flex-wrap: wrap;
   min-width: 0;
 }
-/* 24px hit target around an 8px dot. */
+/* 8px noktanın 24px dokunma alanı. */
 .gallery_dot {
   width: 24px;
   height: 24px;
@@ -153,9 +141,7 @@
   white-space: nowrap;
 }
 
-/* Lightbox — native <dialog>, so focus trapping and Esc come from the
-   browser. The dialog is stretched to the viewport and stays transparent;
-   the visible frame is the inner body. */
+/* Büyütme penceresi: <dialog> ekranı kaplar ve saydamdır, görünen çerçeve içindedir. */
 .gallery_dialog {
   border: 0;
   padding: 0;
@@ -202,3 +188,9 @@
   margin-left: 6px;
 }
 .gallery_close:hover { border-color: var(--ember); }
+
+@media (max-width: 480px) {
+  .game_shot_strip + .gallery_controls { justify-content: center; }
+  /* Neden: yeri noktalar zaten gösterir; dar ekranda sayaç yer açar. */
+  .game_shot_strip + .gallery_controls .gallery_count { display: none; }
+}

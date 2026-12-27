@@ -1,20 +1,9 @@
 import { contactEmailAddress } from "../lib/contact";
 import type { LegalBlock, LegalDoc, LegalDocLanguageContent, LegalSection } from "./legal_types";
 
-/**
- * Replaces the contact address with an empty placeholder span everywhere in
- * a legal document, leaving the wording otherwise byte-identical.
- *
- * This runs in the route's loader, not the view, on purpose: the loader's
- * return value is what gets serialized into the prerendered HTML and the
- * `_.data` payload beside it. Sanitizing at render time cleans the visible
- * markup but leaves the address sitting in that serialized copy, which is
- * just as scrapeable. components/legal_doc_view.tsx fills the placeholders
- * with a real mailto link after hydration, so a visitor sees no difference.
- *
- * The source text under app/content/<game>/ is never modified — this is a
- * delivery-mechanism change, not a content change.
- */
+// Kısıt: adres boş slota loader'da çevrilir, görünümde değil; yoksa HTML'deki veri kopyasında
+// kalır. Kaynak metin değişmez.
+// bkz. NFDS neaweforgecom/nfsite_architecture.md → İLETİŞİM ADRESİNİN KORUNMASI (Aşama 4)
 export const emailSlotHtml = '<span class="email_slot"></span>';
 
 function slot(text: string): string {

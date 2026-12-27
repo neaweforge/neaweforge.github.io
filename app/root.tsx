@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
-// --display/--body in tokens.css name Cinzel and Jost; fonts.css is what
-// actually loads them, from the site itself (no Google Fonts request).
+// Yazı tipleri siteden yüklenir; Google Fonts'a istek gitmez.
+import cinzelLatin from "./fonts/cinzel_latin.woff2?url";
+import cinzelLatinExt from "./fonts/cinzel_latin_ext.woff2?url";
+import jostLatin from "./fonts/jost_latin.woff2?url";
+import jostLatinExt from "./fonts/jost_latin_ext.woff2?url";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -17,39 +20,36 @@ import { Footer } from "./components/footer";
 import { SkipLink } from "./components/skip_link";
 import { organizationJsonLd } from "./lib/json_ld";
 
-// Root-level meta runs on every route (react-router merges it with each
-// leaf route's own meta() automatically) — the Organization schema
-// describes the studio itself, not any one page, so it belongs here once
-// rather than repeated in every route file.
+// Neden: ön yükleme olmazsa tarayıcı yazı tiplerini CSS'ten sonra bulur; ilk çizim yedek
+// yazı tipiyle başlar ve gözle görülür biçimde değişir.
+const preloadedFonts = [cinzelLatin, cinzelLatinExt, jostLatin, jostLatinExt];
+
+// Kısıt: alt sayfalara kendiliğinden geçmez; buildMeta (lib/seo.ts) matches ile ekler.
 export function meta() {
   return [{ "script:ld+json": organizationJsonLd() }];
 }
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    // The boot script below mutates lang/data-theme on this exact element
-    // before React hydrates — suppressHydrationWarning tells React to let
-    // the DOM's current values win instead of reverting them to match SSR.
+    // Kısıt: açılış betiği bu öğeyi hydration öncesinde değiştirir; DOM'daki değer kalmalı.
     <html lang="en" data-theme="auto" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* The emblem is a raster illustration (flame gradients), so there
-            is no SVG favicon — the .ico carries 16+32px renders and every
-            browser understands it. */}
+        {/* Reddedilen: SVG favicon; amblem raster çizim, .ico dosyasını her tarayıcı açar. */}
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="apple-touch-icon" href="/apple_touch_icon.png" />
         <link rel="manifest" href="/site_manifest.json" />
+        {preloadedFonts.map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
         <Meta />
         <Links />
-        {/* Applies the previously-chosen theme/lang before first paint —
-            see app/lib/theme_lang.ts for why this can't just be a React effect. */}
+        {/* Kayıtlı tema ve dili ilk çizimden önce uygular (lib/theme_lang.ts). */}
         <script dangerouslySetInnerHTML={{ __html: themeLangBootScript }} />
       </head>
       <body>
-        {/* First focusable element in the document, ahead of even the
-            theme/lang provider's children — a keyboard user tabbing from
-            the address bar must land here before anything else. */}
+        {/* Kısıt: belgedeki ilk odaklanabilir öğe olmalı. */}
         <SkipLink />
         <ThemeLangProvider>
           <Nav />

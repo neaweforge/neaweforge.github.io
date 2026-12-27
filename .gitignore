@@ -12,24 +12,23 @@ Desktop.ini
 # Claude Code
 .claude/
 
-# Node / Vite / React Router build artifacts — GitHub Actions rebuilds these,
-# they are never committed.
+# Derleme çıktıları; GitHub Actions yeniden üretir.
 node_modules/
 build/
 .react-router/
 
-# Secrets — .env is a personal, uncommitted notes file (see .env's own header)
+# Gizli dosyalar
 .env
 .env.local
 .env.*.local
 
-# Logs
+# Günlükler
 *.log
 npm-debug.log*
 
-# TypeScript incremental build
+# TypeScript artımlı derleme
 *.tsbuildinfo
 
-# Editors
+# Düzenleyiciler
 .vscode/
 .idea/

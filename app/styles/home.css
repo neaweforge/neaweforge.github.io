@@ -1,30 +1,6 @@
-/* Home-page-only styles — imported directly by home.tsx. Mobile-first:
-   base rules target the smallest screens, min-width queries add to them
-   for wider viewports. */
+/* Ana sayfa; home.tsx yükler. Temel kurallar küçük ekran için, min-width sorguları genişletir. */
 
-/* ══ HERO ══ */
-.hero {
-  background: var(--surface);
-  border-bottom: 3px solid var(--ember);
-  padding: 56px 16px 52px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-/* Faint grid — kept as texture only. Any stronger and the page reads as a
-   terminal, not a game studio. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: .14;
-  pointer-events: none;
-}
-.hero > * { position: relative; }
+/* ══ GİRİŞ ══ */
 .hero_emblem {
   display: block;
   width: clamp(120px, 22vw, 200px);
@@ -44,7 +20,7 @@
   font-weight: 700;
   margin-bottom: 20px;
 }
-.hero h1 {
+.hero_title {
   font-family: var(--display);
   font-size: clamp(44px, 8vw, 80px);
   font-weight: 900;
@@ -52,8 +28,7 @@
   line-height: 1;
   letter-spacing: .04em;
 }
-.hero h1 .forge { color: var(--ember); }
-.hero .kor_hatti_h { margin: 20px auto; }
+.hero_title .forge { color: var(--ember); }
 .hero_slogan {
   font-family: var(--display);
   font-size: clamp(18px, 2.6vw, 24px);
@@ -77,19 +52,16 @@
   gap: 12px;
 }
 
-/* ══ GAME CARD LIST ══ */
-/* A single card fills the row today. auto-fit means adding a second game
-   to games.ts forms a multi-column grid with no CSS changes needed. */
+/* ══ OYUN KARTLARI ══ */
+/* Neden: auto-fit; ikinci oyun eklenince CSS değişmeden sütun açılır. */
 .game_card_list {
   display: grid;
-  /* min(320px, 100%) — without the min(), a 320px hard floor overflows any
-     container narrower than that (e.g. a 288px content box at 320px
-     viewport width). */
+  /* Kısıt: min() olmazsa 320px taban daha dar kapsayıcıyı taşırır. */
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 24px;
 }
 
-/* ══ GAME CARD ══ */
+/* ══ OYUN KARTI ══ */
 .game_card {
   background: var(--surface2);
   border: 1px solid var(--border2);
@@ -132,14 +104,11 @@
   font-weight: 300;
 }
 
-/* Store buttons: see components/store_buttons.tsx / styles/store_buttons.css.
-   On the home card the badge pair sits centred under the description; the
-   game page keeps the default left alignment. */
+/* Ana sayfa kartında rozetler ortalı, oyun sayfasında solda. */
 .game_card .store_buttons { justify-content: center; }
+.game_card .btn { justify-content: center; }
 
-/* ══ ANNOUNCEMENTS ══ */
-/* Same card language as the contact block; the ember edge marks each entry
-   as a dated note rather than a call to action. */
+/* ══ DUYURULAR ══ */
 .announcement_list {
   list-style: none;
   margin: 0;
@@ -175,24 +144,14 @@
   line-height: 1.75;
 }
 
-/* ══ STUDIO ══ */
-/* Full-bleed band: drops .section's width cap so the background reaches the
-   viewport edges, then recreates the same content column with padding.
-   912px = .section's own content box (960px cap minus its 24px padding) —
-   keeping the two identical is what makes the sections align. */
+/* ══ STÜDYO ══ */
+/* Kısıt: zemin ekranın kenarına kadar gider, içerik .section ile aynı sütunda kalır. */
 .section_alt {
   max-width: none;
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding-inline: max(24px, calc((100% - 912px) / 2));
-}
-.studio_body {
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  align-items: flex-start;
+  padding-inline: max(24px, calc((100% - var(--content_inner)) / 2));
 }
 .studio_text {
   font-size: var(--fs-lg);
@@ -201,7 +160,7 @@
   line-height: 1.8;
 }
 
-/* ══ CONTACT ══ */
+/* ══ İLETİŞİM ══ */
 .contact_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
@@ -225,13 +184,10 @@
 }
 
 @media (min-width: 760px) {
-  .hero { padding: 88px 24px 72px; }
   .game_card_inner { padding: 40px 36px; }
 }
 @media (max-width: 480px) {
   .section_alt { padding-inline: 16px; }
   .announcement { padding: 16px; }
-  /* The dots already show position; the numeric counter is decorative
-     (aria-hidden) and is the first thing to give up its space here. */
-  .game_shot_strip + .gallery_controls .gallery_count { display: none; }
+  .contact_block .btn { align-self: stretch; justify-content: center; }
 }

@@ -1,5 +1,3 @@
-export type GameStatus = "coming_soon" | "released";
-
 export interface LocalizedText {
   en: string;
   tr: string;
@@ -8,11 +6,6 @@ export interface LocalizedText {
 export interface GameStoreLinks {
   android: string | null;
   ios: string | null;
-  // Reserved for future desktop releases (Steam/Windows/macOS via Flutter + Flame + Bonfire).
-  // Left undefined until a game actually ships there — do not populate speculatively.
-  steam?: string | null;
-  windows?: string | null;
-  macos?: string | null;
 }
 
 export interface TechBadge {
@@ -21,39 +14,35 @@ export interface TechBadge {
 }
 
 export interface GameScreenshot {
-  /** Path under public/, e.g. "/img/words_and_hammers/screenshot_01.webp". */
+  /** public/ altındaki yol, ör. "/img/words_and_hammers/screenshot_01.webp". */
   src: string;
   alt: LocalizedText;
 }
 
-/** One selling point on the game's own page. Kept short — a label and a sentence. */
+/** Oyun sayfasındaki tek bir özellik: kısa başlık ve birkaç cümle. */
 export interface GameFeature {
   title: LocalizedText;
   body: LocalizedText;
 }
 
 export interface Game {
-  /** URL slug — snake_case, drives every route under this game (e.g. /words_and_hammers/privacy_policy). */
+  /** Adres parçası, snake_case; oyunun bütün adresleri bundan kurulur. */
   slug: string;
-  /** Display name shown in cards, titles, and legal page headers. */
+  /** Kartlarda, başlıklarda ve yasal sayfalarda görünen ad. */
   name: string;
-  /** Store package/bundle identifier — reference data only, never rendered as a URL. */
+  /** Mağazadaki paket adı; yalnızca kayıt, adres olarak kullanılmaz. */
   packageId: string;
-  status: GameStatus;
-  /** One-line hook shown right under the name — what the game is, in a breath. */
+  /** Adın altındaki tek cümlelik tanıtım. */
   tagline: LocalizedText;
-  /** Long-form pitch paragraph shown on the game card — not a short tagline. */
+  /** Oyun kartındaki ve oyun sayfasındaki uzun tanıtım. */
   description: LocalizedText;
-  /** Shown on the game's own page. Every entry must describe something the game
-      actually does — no speculative or planned features. */
+  /** Yalnızca oyunun gerçekten yaptığı şeyler; planlanan özellik yazılmaz. */
   features: GameFeature[];
   techStack: TechBadge[];
-  /** Voluntary AI disclosure: where AI was used in making the game, the same
-      text as the game's own in-app notice. Generic on purpose (no tool names).
-      Optional — a game without it shows no line. */
+  /** Gönüllü yapay zekâ notu: oyundaki metnin aynısı, araç adı vermez. Yoksa satır çıkmaz. */
   aiUse?: LocalizedText;
   stores: GameStoreLinks;
-  /** Empty until real screenshots exist — the card renders a placeholder frame until then. */
+  /** Boşsa kartta yer tutucu çerçeve görünür. */
   screenshots: GameScreenshot[];
 }
 
@@ -62,7 +51,6 @@ export const games: Game[] = [
     slug: "words_and_hammers",
     name: "Words & Hammers",
     packageId: "com.neaweforge.wordsandhammers",
-    status: "released",
     tagline: {
       en: "Find the words among the letters, break the ones you don't need, and climb toward your best score step by step.",
       tr: "Harflerin arasından kelimeleri bul, gereksiz harfleri kır, en iyi puanına adım adım ilerle.",
@@ -71,8 +59,6 @@ export const games: Game[] = [
       en: "Find the target words among letters that are the same for everyone. Break the letters you don't need with hammers and keep going. Remember: every hammer costs points and every word earns them — the smartest strategy scores the most.",
       tr: "Herkes için aynı olan harflerin arasından istenen kelimeleri bul. Çekiçlerle gereksiz harfleri kır ve ilerle. Unutma: her çekiç puan götürür, her kelime puan getirir. En iyi stratejiyi kuran, en çok puanı kapar.",
     },
-    // Each entry corresponds to something visible in the screenshots and the
-    // description above — nothing here is aspirational.
     features: [
       {
         title: { en: "Find the words on the board", tr: "Oyun alanında kelimeleri bul" },
@@ -107,8 +93,7 @@ export const games: Game[] = [
     },
     stores: {
       android: "https://play.google.com/store/apps/details?id=com.neaweforge.wordsandhammers",
-      // Country-scoped URL on purpose: the release is Turkey-only for now,
-      // and the country-less short form (/app/id…) 404s.
+      // Kısıt: ülke kodlu adres; oyun yalnızca Türkiye'de, ülkesiz kısa biçim 404 veriyor.
       ios: "https://apps.apple.com/tr/app/words-hammers-kelime-oyunu/id6799218627",
     },
     screenshots: [

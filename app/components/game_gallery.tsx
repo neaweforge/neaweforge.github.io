@@ -5,8 +5,7 @@ import { useDragScroll } from "../lib/use_drag_scroll";
 import { Localized, bilingualLabel } from "./localized";
 import "../styles/gallery.css";
 
-// Both <img>s point at the same file; only the alt text differs per language,
-// and base.css's .en_content / .tr_content toggles which one is shown.
+// İki <img> aynı dosyayı gösterir; yalnızca alt metni dile göre değişir.
 function ShotImg({ shot, eager = false }: { shot: GameScreenshot; eager?: boolean }) {
   const loading = eager ? "eager" : "lazy";
   return (
@@ -31,20 +30,16 @@ interface GameGalleryProps {
   gameName: string;
 }
 
-// Horizontal scroll-snap strip with explicit affordances: arrows, dot
-// pagination, a counter, and a click-to-enlarge <dialog> lightbox. Touch
-// pans the strip natively; useDragScroll adds mouse drag-panning; the
-// arrows and dots make it keyboard-reachable. The <dialog> element gives
-// the lightbox focus trapping and Esc-to-close for free.
+// Neden: şerit dokunmayla kendiliğinden, fareyle useDragScroll ile kayar; büyütme penceresi
+// <dialog> olduğu için odak ve Esc davranışı tarayıcıdan gelir.
+// bkz. NFDS neaweforgecom/nfsite_architecture.md → OYUN VİTRİNİ — EKRAN GÖRÜNTÜSÜ GALERİSİ
 export function GameGallery({ shots, gameName }: GameGalleryProps) {
   const stripRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pressX = useRef(0);
-  // Paging is measured in screenfuls, not frames. Frames are far narrower
-  // than the strip, so most frames' start offsets sit past the maximum
-  // scroll offset — one dot per frame would leave the middle dots pointing
-  // at positions the strip can never rest at.
-  const [pages, setPages] = useState(1);
+  // Neden: sayfa, kare değil ekran dolusudur; kare başına nokta erişilemeyen konumları gösterirdi.
+  // İlk ölçüme kadar null; denetimlerin yeri o sırada boş ayrılır.
+  const [pages, setPages] = useState<number | null>(null);
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   useDragScroll(stripRef);
@@ -64,8 +59,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
 
     sync();
     strip.addEventListener("scroll", sync, { passive: true });
-    // How many pages there are depends on the strip's width, which changes
-    // with the viewport — the controls have to follow it.
+    // Neden: sayfa sayısı şeridin genişliğine, o da ekrana bağlıdır.
     const observer = new ResizeObserver(sync);
     observer.observe(strip);
     return () => {
@@ -81,9 +75,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
     if (open === null && dialog.open) dialog.close();
   }, [open]);
 
-  // showModal() makes the rest of the document inert for interaction, but
-  // it doesn't stop the page underneath from scrolling on its own — the
-  // body has to be locked by hand while the lightbox is open.
+  // Kısıt: showModal() arkadaki sayfanın kaymasını durdurmaz; gövde elle kilitlenir.
   useEffect(() => {
     if (open === null) return;
     const { overflow } = document.body.style;
@@ -95,7 +87,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
 
   function scrollToPage(index: number) {
     const strip = stripRef.current;
-    if (!strip || pages < 2) return;
+    if (!strip || pages === null || pages < 2) return;
     const max = strip.scrollWidth - strip.clientWidth;
     const target = Math.min(pages - 1, Math.max(0, index));
     strip.scrollTo({ left: (max * target) / (pages - 1), behavior: "smooth" });
@@ -105,8 +97,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
     scrollToPage(page + delta);
   }
 
-  // A mouse drag-pan ends on top of a frame and fires a click — only open
-  // the lightbox if the pointer barely moved since it was pressed.
+  // Neden: fareyle sürükleme karenin üstünde biter ve tıklama sayılır; ayırt etmenin yolu hareket payı.
   function handleFrameClick(event: MouseEvent, index: number) {
     if (Math.abs(event.clientX - pressX.current) > 6) return;
     setOpen(index);
@@ -140,7 +131,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
         ref={stripRef}
         className="game_shot_strip"
         role="group"
-        aria-label={`${gameName} screenshots`}
+        aria-label={`${gameName}: ${bilingualLabel(galleryCopy.stripLabel)}`}
         onPointerDown={(event) => {
           pressX.current = event.clientX;
         }}
@@ -158,7 +149,9 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
         ))}
       </div>
 
-      {pages > 1 && (
+      {/* Neden: denetimler hydration sonrası eklenirse sayfa 42px kayar, #bölüm atlamaları şaşar. */}
+      {pages === null && <div className="gallery_controls" />}
+      {pages !== null && pages > 1 && (
         <div className="gallery_controls">
           <button
             type="button"
@@ -169,7 +162,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
           >
             <Arrow direction="left" />
           </button>
-          <div className="gallery_dots" role="group" aria-label={`${gameName} screenshot pages`}>
+          <div className="gallery_dots" role="group" aria-label={`${gameName}: ${bilingualLabel(galleryCopy.pagesLabel)}`}>
             {Array.from({ length: pages }, (_, index) => (
               <button
                 type="button"
@@ -199,7 +192,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
       <dialog
         ref={dialogRef}
         className="gallery_dialog"
-        aria-label={`${gameName} screenshot`}
+        aria-label={`${gameName}: ${bilingualLabel(galleryCopy.dialogLabel)}`}
         onClose={() => setOpen(null)}
         onClick={handleDialogClick}
         onKeyDown={handleDialogKey}

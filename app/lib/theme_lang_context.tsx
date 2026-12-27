@@ -21,10 +21,7 @@ interface ThemeLangContextValue {
 const ThemeLangContext = createContext<ThemeLangContextValue | null>(null);
 
 export function ThemeLangProvider({ children }: { children: ReactNode }) {
-  // The stored preference is external state that React doesn't own, so it's
-  // read through useSyncExternalStore rather than mirrored into useState from
-  // an effect — that kept a second copy of the truth and made every visit
-  // render twice. See the store in theme_lang.ts.
+  // Reddedilen: useState ve effect ile kopyalamak; ikinci doğruluk kaynağı, her ziyarette çift çizim.
   const theme = useSyncExternalStore(subscribeThemeLang, readStoredTheme, serverTheme);
   const lang = useSyncExternalStore(subscribeThemeLang, readStoredLang, serverLang);
 

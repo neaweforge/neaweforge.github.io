@@ -1,4 +1,6 @@
 import type { Route } from "./+types/not_found";
+import { Localized } from "../components/localized";
+import { notFoundCopy } from "../content/site_copy";
 import { homePath, mainContentId } from "../lib/paths";
 import { buildMeta } from "../lib/seo";
 import { usePageTitle } from "../lib/use_page_title";
@@ -17,15 +19,9 @@ export default function NotFound() {
   usePageTitle({ title, description });
   return (
     <main className="content" id={mainContentId} tabIndex={-1}>
-      <h1 className="en_content">404 — Page not found</h1>
-      <h1 className="tr_content">404 — Sayfa bulunamadı</h1>
+      <Localized as="h1" className="not_found_title" text={notFoundCopy.title} />
       <a className="back_link" href={homePath}>
-        <span className="en_inline">
-          <span aria-hidden="true">←</span> Home page
-        </span>
-        <span className="tr_inline">
-          <span aria-hidden="true">←</span> Ana sayfa
-        </span>
+        <Localized inline text={notFoundCopy.homePage} before={<><span aria-hidden="true">←</span> </>} />
       </a>
     </main>
   );

@@ -1,16 +1,6 @@
-/* Self-hosted web fonts: the site serves Cinzel and Jost itself, so no
-   visitor request (and no IP address) goes to Google Fonts. The Privacy
-   Notice relies on this — Google is not a recipient for the website.
-
-   Files are the exact woff2 subsets Google Fonts served for this site
-   (Cinzel v26, Jost v20; both variable fonts, one file per subset covers
-   every weight). Only latin and latin-ext are kept: latin-ext carries the
-   Turkish ğ, ş and İ, latin carries ı. unicode-range values are Google's,
-   so a page downloads latin-ext only when it shows such a letter.
-   Declared weights are exactly the ones the CSS uses (700/900 display,
-   300/700 body); italic is synthesized by the browser, as before.
-   Licenses: SIL Open Font License 1.1, ../fonts/cinzel_ofl.txt and
-   ../fonts/jost_ofl.txt. */
+/* Kısıt: yazı tipleri siteden sunulur, Google'a istek gitmez; Aydınlatma Metni buna dayanır.
+   Lisanslar: ../fonts/cinzel_ofl.txt ve ../fonts/jost_ofl.txt.
+   bkz. NFDS neaweforgecom/nfsite_quick_context.md → RENK VE TİPOGRAFİ (Aşama 4 Sonrası) */
 
 @font-face {
   font-family: 'Cinzel';

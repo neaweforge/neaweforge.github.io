@@ -1,9 +1,6 @@
 import type { LocalizedText } from "../data/games";
 
-// Month names are spelled out here instead of using Intl.DateTimeFormat:
-// the prerendered HTML is built with Node's ICU data and hydrated with the
-// browser's, and any difference between the two would be a hydration
-// mismatch. A fixed table gives byte-identical output on both sides.
+// Reddedilen: Intl.DateTimeFormat; Node ile tarayıcının dil verisi ayrışırsa hydration bozulur.
 const monthNames: Record<keyof LocalizedText, readonly string[]> = {
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   tr: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
@@ -16,7 +13,7 @@ export function localizedDate(isoDate: string): LocalizedText {
   const enMonth = monthNames.en[monthIndex];
   const trMonth = monthNames.tr[monthIndex];
   if (!match || enMonth === undefined || trMonth === undefined) {
-    // Fails the prerender instead of shipping a wrong date.
+    // Neden: yanlış tarih yayımlanmasın, derleme dursun.
     throw new Error(`Invalid announcement date: ${isoDate}`);
   }
   const year = match[1];

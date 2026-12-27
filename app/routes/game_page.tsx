@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/game_page";
 import { games, type Game } from "../data/games";
-import { gamePageCopy } from "../content/site_copy";
+import { gamePageCopy, legalDocNames } from "../content/site_copy";
 import { GameGallery } from "../components/game_gallery";
 import { Localized } from "../components/localized";
 import { StoreButtons } from "../components/store_buttons";
@@ -11,9 +11,7 @@ import { softwareApplicationJsonLd } from "../lib/json_ld";
 import { usePageTitle } from "../lib/use_page_title";
 import "../styles/game.css";
 
-// routes.ts registers this module once per game in games.ts, so the slug
-// always resolves; a miss means the two lists drifted apart, and the
-// prerender fails loudly instead of shipping an empty page.
+// Neden: oyun bulunamazsa routes.ts ile games.ts ayrışmıştır; boş sayfa yayımlanmaz, derleme durur.
 export function loader({ request }: Route.LoaderArgs) {
   const [gameSlug] = pathSegments(request.url);
   const game = games.find((candidate) => candidate.slug === gameSlug);
@@ -33,8 +31,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
       title: `${game.name} — Neawe Forge`,
       description: game.description.en,
     }),
-    // The application schema belongs on the game's own page, not the home
-    // page — this is the canonical URL for the app now.
+    // Uygulama şeması oyunun kendi sayfasında durur; asıl adres odur.
     { "script:ld+json": softwareApplicationJsonLd(game) },
   ];
 }
@@ -42,7 +39,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
 function GameDetail({ game }: { game: Game }) {
   return (
     <>
-      <header className="game_hero">
+      <header className="hero game_hero">
         <Link to={homeSectionPath("games")} className="back_link">
           <Localized inline text={gamePageCopy.backToGames}>
             {" "}
@@ -55,53 +52,55 @@ function GameDetail({ game }: { game: Game }) {
         <Localized className="game_hero_desc" text={game.description} />
       </header>
 
-      <section className="game_section">
-        <Localized as="h2" className="section_title" text={gamePageCopy.screenshotsTitle} />
-        <GameGallery shots={game.screenshots} gameName={game.name} />
-      </section>
+      <div className="content">
+        <section className="game_section">
+          <Localized as="h2" className="section_title" text={gamePageCopy.screenshotsTitle} />
+          <GameGallery shots={game.screenshots} gameName={game.name} />
+        </section>
 
-      <section className="game_section">
-        <Localized as="h2" className="section_title" text={gamePageCopy.featuresTitle} />
-        <div className="feature_grid">
-          {game.features.map((feature) => (
-            <article className="feature" key={feature.title.en}>
-              <Localized as="h3" className="feature_title" text={feature.title} />
-              <Localized className="feature_body" text={feature.body} />
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="game_section">
+          <Localized as="h2" className="section_title" text={gamePageCopy.featuresTitle} />
+          <div className="feature_grid">
+            {game.features.map((feature) => (
+              <article className="feature" key={feature.title.en}>
+                <Localized as="h3" className="feature_title" text={feature.title} />
+                <Localized className="feature_body" text={feature.body} />
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <section className="game_section">
-        <Localized as="h2" className="section_title" text={gamePageCopy.availability} />
-        <Localized className="section_intro" text={gamePageCopy.availabilityIntro} />
-        <StoreButtons ios={game.stores.ios} android={game.stores.android} />
-      </section>
+        <section className="game_section">
+          <Localized as="h2" className="section_title" text={gamePageCopy.availability} />
+          <Localized className="section_intro" text={gamePageCopy.availabilityIntro} />
+          <StoreButtons ios={game.stores.ios} android={game.stores.android} />
+        </section>
 
-      <section className="game_section">
-        <Localized as="h2" className="section_title" text={gamePageCopy.legalTitle} />
-        <Localized className="section_intro" text={gamePageCopy.legalIntro} />
-        <div className="legal_row">
-          <a className="text_link" href={legalPath(game.slug, "privacy_policy")}>
-            <Localized inline text={gamePageCopy.privacyPolicy} />
-          </a>
-          <a className="text_link" href={legalPath(game.slug, "terms_of_service")}>
-            <Localized inline text={gamePageCopy.termsOfService} />
-          </a>
-        </div>
-      </section>
-
-      <section className="game_section">
-        <Localized as="h2" className="section_title" text={gamePageCopy.techDetailsTitle} />
-        <div className="game_tech_row">
-          {game.techStack.map((tech) => (
-            <a key={tech.label} className="tech_chip" href={tech.url} target="_blank" rel="noopener noreferrer">
-              {tech.label}
+        <section className="game_section">
+          <Localized as="h2" className="section_title" text={gamePageCopy.legalTitle} />
+          <Localized className="section_intro" text={gamePageCopy.legalIntro} />
+          <div className="legal_row">
+            <a className="text_link" href={legalPath(game.slug, "privacy_policy")}>
+              <Localized inline text={legalDocNames.privacy_policy} />
             </a>
-          ))}
-        </div>
-        {game.aiUse && <Localized className="section_intro game_ai_note" text={game.aiUse} />}
-      </section>
+            <a className="text_link" href={legalPath(game.slug, "terms_of_service")}>
+              <Localized inline text={legalDocNames.terms_of_service} />
+            </a>
+          </div>
+        </section>
+
+        <section className="game_section">
+          <Localized as="h2" className="section_title" text={gamePageCopy.techDetailsTitle} />
+          <div className="game_tech_row">
+            {game.techStack.map((tech) => (
+              <a key={tech.label} className="tech_chip" href={tech.url} target="_blank" rel="noopener noreferrer">
+                {tech.label}
+              </a>
+            ))}
+          </div>
+          {game.aiUse && <Localized className="section_intro game_ai_note" text={game.aiUse} />}
+        </section>
+      </div>
     </>
   );
 }
@@ -114,7 +113,7 @@ export default function GamePage({ loaderData }: Route.ComponentProps) {
   });
 
   return (
-    <main className="content" id={mainContentId} tabIndex={-1}>
+    <main id={mainContentId} tabIndex={-1}>
       <GameDetail game={game} />
     </main>
   );

@@ -1,10 +1,13 @@
-/* Palette derived from the brand emblem (flame + bronze ring + charcoal
-   steel). Two accents only: --ember (flame, primary) and --gold (bronze,
-   secondary). The dark background matches the emblem asset pack's own
-   backdrop (#1a1d22) so og/app icons and in-page emblem renders blend. */
+/* Palet amblemden gelir. İki vurgu var: --ember (alev, birincil) ve --gold (bronz, ikincil). */
 
-/* ══ DARK THEME (default) ══ */
+/* ══ KOYU TEMA (varsayılan) ══ */
 :root {
+  color-scheme: dark;
+  /* Ölçüm: sabit barın yüksekliği; 1000px altında 44px menü düğmesi yüzünden 61px. */
+  --nav_height: 52px;
+  /* Sayfa sütunu ve iki yandan 24px düşülmüş iç genişliği. */
+  --content_width: 960px;
+  --content_inner: calc(var(--content_width) - 48px);
   --bg:         #1a1d22;
   --surface:    #20242a;
   --surface2:   #272c33;
@@ -13,9 +16,7 @@
   --border2:    #4a525d;
   --ember:      #f2822e;
   --ember-dim:  #6e3512;
-  /* Can't be var(--ember) directly — rgba()'s color argument doesn't accept
-     a custom property that already contains a hex string. Keep this RGB
-     triplet in sync with --ember by hand whenever --ember changes. */
+  /* Kısıt: rgba() içine var(--ember) yazılamaz; --ember değişince bu üç sayı elle eşlenir. */
   --ember-glow: rgba(242,130,46,.14);
   --gold:       #e3bf80;
   --gold-dim:   #5c4728;
@@ -24,8 +25,7 @@
   --text-mute:  #a89f8d;
   --display:    'Cinzel', 'Times New Roman', serif;
   --body:       'Jost', system-ui, sans-serif;
-  /* Type scale for small UI text. Nothing user-facing goes below --fs-2xs;
-     the old 9.5–11px micro sizes were unreadable on dense/high-DPI screens. */
+  /* Kısıt: görünen hiçbir metin --fs-2xs altına inmez. */
   --fs-2xs:     11px;
   --fs-xs:      12px;
   --fs-sm:      13px;
@@ -33,41 +33,30 @@
   --fs-base:    15px;
   --fs-lg:      17px;
   --shadow:     rgba(0,0,0,.45);
-  /* Opaque, not translucent — a translucent fill's real on-screen color
-     depends on whatever surface sits behind it, which makes its contrast
-     against the badge text unmeasurable in the abstract. Tuned so both
-     badge text colors (--ember, --gold) clear 4.5:1 against it. */
+  /* Kısıt: opak; saydam zeminde kontrast ölçülemez. İki rozet yazısı da 4,5:1 oranını geçer. */
   --badge-bg:   #262119;
   --warn-bg:    #2a1d10;
   --warn-br:    #b86a1c;
   --warn-text:  #d9b98f;
-  /* Dimming layer behind the lightbox. Intentionally neutral black in both
-     themes — a tinted scrim would shift the screenshot colors underneath. */
+  /* Neden: iki temada da nötr siyah; renkli perde ekran görüntüsünün rengini kaydırır. */
   --scrim:      rgba(0,0,0,.82);
-  /* --ctrl-* mirrors existing surface/text/accent tokens by design — aliased
-     with var() rather than holding its own copy of the hex (see
-     conventions.md's single-source rule). */
+  /* Kısıt: var olan renklere var() ile bağlanır, hex kopyası tutulmaz. */
   --ctrl-bg:    var(--surface2);
   --ctrl-br:    var(--border2);
   --ctrl-text:  var(--text-mute);
   --ctrl-active-bg:   var(--ember-dim);
   --ctrl-active-br:   var(--ember);
   --ctrl-active-text: var(--text);
-  /* Text placed on a solid --ember fill (e.g. CTA hover) — dark ink on
-     the bright flame in the dark theme, light ink on the deep flame in the
-     light theme. */
+  /* Dolu --ember zeminin üstündeki yazı. */
   --on-ember:   var(--bg);
-  /* "Kor Hattı" (Ember Seam) — the site's one recurring signature accent:
-     flame fading into bronze, straight off the emblem. Used sparingly, only
-     at a page's single biggest visual moment (hero rule, game card top
-     edge, legal doc header) — never as a default border, or it stops
-     meaning anything. */
+  /* Kısıt: imza çizgisi (Kor Hattı) yalnızca sayfanın en büyük görsel anında kullanılır. */
   --kor-hatti: linear-gradient(90deg, var(--ember), var(--gold));
   --kor-hatti-v: linear-gradient(180deg, var(--ember), var(--gold));
 }
 
-/* ══ LIGHT THEME ══ */
+/* ══ AÇIK TEMA ══ */
 [data-theme="light"] {
+  color-scheme: light;
   --bg:         #f6f1ea;
   --surface:    #ffffff;
   --surface2:   #f1eae0;
@@ -76,9 +65,7 @@
   --border2:    #bfb09a;
   --ember:      #9f430d;
   --ember-dim:  #f7dcc6;
-  /* Can't be var(--ember) directly — rgba()'s color argument doesn't accept
-     a custom property that already contains a hex string. Keep this RGB
-     triplet in sync with --ember by hand whenever --ember changes. */
+  /* Kısıt: rgba() içine var(--ember) yazılamaz; --ember değişince bu üç sayı elle eşlenir. */
   --ember-glow: rgba(159,67,13,.12);
   --gold:       #7a5a28;
   --gold-dim:   #efe1c6;
@@ -99,8 +86,13 @@
   --on-ember:   var(--surface);
 }
 
+@media (max-width: 1000px) {
+  :root { --nav_height: 61px; }
+}
+
 @media (prefers-color-scheme: light) {
   [data-theme="auto"] {
+    color-scheme: light;
     --bg:         #f6f1ea;
     --surface:    #ffffff;
     --surface2:   #f1eae0;
@@ -109,9 +101,7 @@
     --border2:    #bfb09a;
     --ember:      #9f430d;
     --ember-dim:  #f7dcc6;
-    /* Can't be var(--ember) directly — rgba()'s color argument doesn't
-       accept a custom property that already contains a hex string. Keep
-       this RGB triplet in sync with --ember by hand whenever it changes. */
+    /* Kısıt: rgba() içine var(--ember) yazılamaz; --ember değişince bu üç sayı elle eşlenir. */
     --ember-glow: rgba(159,67,13,.12);
     --gold:       #7a5a28;
     --gold-dim:   #efe1c6;

@@ -1,4 +1,4 @@
-/* ══ NAV & THEME/LANG CONTROLS ══ */
+/* ══ ÜST BAR, TEMA VE DİL ══ */
 .nav {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -89,7 +89,7 @@
   color: var(--ctrl-active-text);
 }
 
-/* ══ SETTINGS GROUPS (shared by the inline row and the popover panel) ══ */
+/* ══ AYAR GRUPLARI (barda ve menü panelinde) ══ */
 .settings_group {
   display: flex;
   align-items: center;
@@ -108,42 +108,25 @@
   gap: 4px;
 }
 
-/* ── Desktop: labeled groups directly in the nav bar ── */
+/* ── Masaüstü: gruplar barın içinde ── */
 .settings_inline {
   display: flex;
   align-items: center;
   gap: 18px;
 }
-.settings_popover_wrap { position: relative; }
-.settings_toggle { display: none; }
+.menu_wrap { display: none; }
 
-/* ── Mobile: one icon button, controls move into a popover ── */
-/* Breakpoint is 860px, not 760px: the bar's natural content width is around
-   700px with English labels, which left almost no slack — under a different
-   browser or font render the desktop layout was still active while the
-   content had already started wrapping uncontrollably. 860px leaves real
-   headroom over the measured need. */
-@media (max-width: 860px) {
-  .nav_center {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .nav_divider { display: none; }
-  /* On desktop the divider visually ties these links to the logo; once they
-     wrap onto their own row they lose that anchor, so they take the same
-     bordered-pill treatment the rest of the site uses for labels/buttons. */
-  .nav_center .nav_link {
-    border: 1px solid var(--ctrl-br);
-    padding: 6px 16px;
-  }
-  .nav_center .nav_link:hover {
-    border-color: var(--ember);
-  }
-
+/* ── Dar ekran: logo ve tek menü düğmesi ── */
+/* Ölçüm: tek satırlık bar 951px istiyor (2026-12-27); 1000px farklı yazı çizimlerine pay bırakır.
+   tokens.css içindeki --nav_height ile eş tutulur. */
+@media (max-width: 1000px) {
+  .nav { flex-wrap: nowrap; }
+  .nav_center,
+  .nav_divider,
   .settings_inline { display: none; }
-  .settings_toggle {
+
+  .menu_wrap { display: block; }
+  .menu_toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -154,39 +137,60 @@
     color: var(--ctrl-text);
     cursor: pointer;
   }
-  .settings_toggle[aria-expanded="true"] {
+  .menu_toggle[aria-expanded="true"] {
     background: var(--ctrl-active-bg);
     border-color: var(--ctrl-active-br);
     color: var(--ctrl-active-text);
   }
-  .settings_panel {
+  /* Sabit bara göre konumlanır, hemen altında açılır. */
+  .menu_panel {
     position: absolute;
-    top: calc(100% + 8px);
+    top: 100%;
     right: 0;
     z-index: 110;
+    width: min(360px, 100%);
+    max-height: calc(100dvh - var(--nav_height));
+    overflow-y: auto;
     background: var(--surface);
     border: 1px solid var(--border2);
+    border-top: 0;
     box-shadow: 0 12px 32px var(--shadow);
-    padding: 16px;
+    padding: 8px 24px 20px;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    min-width: 220px;
   }
-  .settings_panel .settings_group {
+  .menu_links {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
   }
-  .settings_panel .settings_buttons { gap: 6px; }
-  .settings_panel .ctrl_btn {
+  .menu_links .nav_link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    font-size: var(--fs-lg);
+    color: var(--text);
+  }
+  .menu_panel .settings_group {
+    justify-content: space-between;
+  }
+  .menu_panel .settings_buttons { gap: 6px; }
+  .menu_panel .ctrl_btn {
     min-height: 44px;
     padding: 0 14px;
     font-size: var(--fs-sm);
   }
-  .settings_panel .ctrl_icon { min-width: 44px; }
+  .menu_panel .ctrl_icon { min-width: 44px; }
 }
 
 @media (max-width: 480px) {
-  .nav { padding: 8px 14px; }
+  .nav { padding: 8px 16px; }
+  .menu_panel {
+    width: 100%;
+    border-inline: 0;
+    padding-inline: 16px;
+  }
 }
