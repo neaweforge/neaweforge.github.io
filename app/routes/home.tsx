@@ -86,6 +86,7 @@ export default function Home() {
         <Localized as="div" className="section_eyebrow" text={studioCopy.eyebrow} />
         <Localized as="h2" className="section_title" text={studioCopy.title} />
         <Localized className="studio_text" text={studioCopy.body} />
+        <Localized className="studio_ai_note" text={studioCopy.aiUse} />
       </section>
 
       <section id={homeSectionId.contact} className="section">

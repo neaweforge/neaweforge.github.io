@@ -105,6 +105,11 @@ export const studioCopy = {
     en: "Founded on July 3, 2025, Neawe Forge is a small game and app studio that started with one person. Our goal is to bring you games that are fun and just as educational. We'd rather release a few things we're proud of than many we're not — every screen and every animation is made with care.",
     tr: "Neawe Forge, 3 Temmuz 2025'te tek kişiyle yola çıkan küçük bir oyun ve uygulama geliştirme stüdyosu. Hedefimiz, eğlenceli ve bir o kadar da eğitici oyunları seninle buluşturmak. Gurur duymadığımız çok oyun yerine, az ama değerli işler çıkarmayı seçiyoruz; her ekranı ve her animasyonu özenle düşünüyoruz.",
   },
+  // Stüdyonun kendi varlığının yapay zekâ künyesi; oyununki games.ts'te (aiUse).
+  aiUse: {
+    en: "The Neawe Forge emblem was created with Google Gemini.",
+    tr: "Neawe Forge amblemi Google Gemini ile oluşturuldu.",
+  },
 } satisfies Record<string, LocalizedText>;
 
 export const contactCopy = {

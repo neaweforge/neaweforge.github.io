@@ -22,6 +22,17 @@ body {
 
 main { flex: 1; }
 
+/* ══ TEMA GÖRÜNÜRLÜĞÜ ══ */
+/* Neden: contents, sarmalayıcıyı yerleşimden çıkarır; içindeki öğe kendi kutusunun ölçüsünü alır. */
+.dark_only { display: contents; }
+.light_only { display: none; }
+[data-theme="light"] .dark_only { display: none; }
+[data-theme="light"] .light_only { display: contents; }
+@media (prefers-color-scheme: light) {
+  [data-theme="auto"] .dark_only { display: none; }
+  [data-theme="auto"] .light_only { display: contents; }
+}
+
 /* ══ DİL GÖRÜNÜRLÜĞÜ ══ */
 /* Kısıt: html[lang] değerine bağlı; açılış betiği çalışırken <body> daha yoktur (lib/theme_lang.ts). */
 .en_content { display: block; }

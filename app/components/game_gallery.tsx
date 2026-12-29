@@ -5,13 +5,19 @@ import { useDragScroll } from "../lib/use_drag_scroll";
 import { Localized, bilingualLabel } from "./localized";
 import "../styles/gallery.css";
 
-// İki <img> aynı dosyayı gösterir; yalnızca alt metni dile göre değişir.
-function ShotImg({ shot, eager = false }: { shot: GameScreenshot; eager?: boolean }) {
-  const loading = eager ? "eager" : "lazy";
+// Neden: dört <img> çizilir, sayfanın diline ve temasına uyan tek biri görünür (base.css).
+// loading="lazy" olduğu için tarayıcı gizli kalanları indirmez.
+function ShotImg({ shot }: { shot: GameScreenshot }) {
+  const images = (src: string) => (
+    <>
+      <img className="game_shot en_content" src={src} alt={shot.alt.en} width={620} height={1342} loading="lazy" />
+      <img className="game_shot tr_content" src={src} alt={shot.alt.tr} width={620} height={1342} loading="lazy" />
+    </>
+  );
   return (
     <>
-      <img className="game_shot en_content" src={shot.src} alt={shot.alt.en} width={620} height={1342} loading={loading} />
-      <img className="game_shot tr_content" src={shot.src} alt={shot.alt.tr} width={620} height={1342} loading={loading} />
+      <span className="dark_only">{images(shot.dark)}</span>
+      <span className="light_only">{images(shot.light)}</span>
     </>
   );
 }
@@ -140,7 +146,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
           <button
             type="button"
             className="game_shot_frame"
-            key={shot.src}
+            key={shot.dark}
             aria-label={`${bilingualLabel(galleryCopy.enlarge)} ${index + 1}/${count}`}
             onClick={(event) => handleFrameClick(event, index)}
           >
@@ -200,7 +206,7 @@ export function GameGallery({ shots, gameName }: GameGalleryProps) {
         {openShot && (
           <div className="gallery_dialog_body">
             <div className="gallery_dialog_frame">
-              <ShotImg shot={openShot} eager />
+              <ShotImg shot={openShot} />
             </div>
             <div className="gallery_dialog_bar">
               <button

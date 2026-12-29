@@ -14,8 +14,10 @@ export interface TechBadge {
 }
 
 export interface GameScreenshot {
-  /** public/ altındaki yol, ör. "/img/words_and_hammers/screenshot_01.webp". */
-  src: string;
+  /** Koyu temada gösterilen dosya; public/ altındaki yol. */
+  dark: string;
+  /** Aynı ekranın açık temadaki hâli. */
+  light: string;
   alt: LocalizedText;
 }
 
@@ -39,7 +41,7 @@ export interface Game {
   /** Yalnızca oyunun gerçekten yaptığı şeyler; planlanan özellik yazılmaz. */
   features: GameFeature[];
   techStack: TechBadge[];
-  /** Gönüllü yapay zekâ notu: oyundaki metnin aynısı, araç adı vermez. Yoksa satır çıkmaz. */
+  /** Yapay zekâ künyesi: oyundaki metnin aynısı, araçların adıyla. Yoksa satır çıkmaz. */
   aiUse?: LocalizedText;
   stores: GameStoreLinks;
   /** Boşsa kartta yer tutucu çerçeve görünür. */
@@ -87,9 +89,10 @@ export const games: Game[] = [
       { label: "Dart", url: "https://dart.dev" },
       { label: "Flame", url: "https://flame-engine.org" },
     ],
+    // Kısıt: İngilizcede araçların marka kuralındaki ifadeler aynen kalır.
     aiUse: {
-      en: "Some images were created with AI tools. AI-assisted coding tools were used in development, and AI-assisted translation for the English texts. Design, decisions, review and testing are the developer's own.",
-      tr: "Bazı görseller yapay zekâ araçlarıyla üretildi. Geliştirmede yapay zekâ destekli kodlama araçlarından, İngilizce metinlerde yapay zekâ destekli çeviriden yararlanıldı. Tasarım, kararlar, denetim ve test geliştiriciye aittir.",
+      en: "Game logo: Created with Grok. Avatars and stage illustrations: Images created with ChatGPT. The game was developed with Claude Code (Anthropic), an AI-assisted coding tool. AI-assisted translation was used for the English texts. Design, decisions, review and testing are the developer's own.",
+      tr: "Oyunun logosu Grok ile, avatarlar ve bölüm illüstrasyonları ChatGPT ile oluşturuldu. Oyunun kodu, yapay zekâ destekli kodlama aracı Claude Code (Anthropic) ile geliştirildi. İngilizce metinlerde yapay zekâ destekli çeviriden yararlanıldı. Tasarım, kararlar, denetim ve test geliştiriciye aittir.",
     },
     stores: {
       android: "https://play.google.com/store/apps/details?id=com.neaweforge.wordsandhammers",
@@ -98,38 +101,67 @@ export const games: Game[] = [
     },
     screenshots: [
       {
-        src: "/img/words_and_hammers/screenshot_01.webp",
+        dark: "/img/words_and_hammers/screenshot_01_dark.webp",
+        light: "/img/words_and_hammers/screenshot_01_light.webp",
         alt: {
-          en: "Gameplay board — tracing a word through a grid of letters.",
-          tr: "Oynanış tahtası — harf ızgarasında bir kelimenin izini sürme.",
+          en: "Find the word: tracing the word KİTAP through the letters on the board.",
+          tr: "Kelimeyi bul: tahtadaki harflerin arasında KİTAP kelimesinin izi sürülüyor.",
         },
       },
       {
-        src: "/img/words_and_hammers/screenshot_02.webp",
+        dark: "/img/words_and_hammers/screenshot_02_dark.webp",
+        light: "/img/words_and_hammers/screenshot_02_light.webp",
         alt: {
-          en: "Stage intro screen with themed level artwork and a start button.",
-          tr: "Temalı bölüm görseli ve başlat düğmesiyle bölüm giriş ekranı.",
+          en: "Break the extra letters: a simple hammer breaks a letter for minus ten points.",
+          tr: "Fazla harfi kır: basit çekiç bir harfi eksi on puana kırıyor.",
         },
       },
       {
-        src: "/img/words_and_hammers/screenshot_03.webp",
+        dark: "/img/words_and_hammers/screenshot_03_dark.webp",
+        light: "/img/words_and_hammers/screenshot_03_light.webp",
         alt: {
-          en: "Hammer shop offering horizontal, vertical and diagonal hammers.",
-          tr: "Yatay, dikey ve çapraz çekiçler sunan çekiç dükkânı.",
+          en: "Strike with the right hammer: a special hammer aims at five letters in a plus shape.",
+          tr: "Doğru çekiçle vur: özel çekiç artı biçiminde beş harfe nişan alıyor.",
         },
       },
       {
-        src: "/img/words_and_hammers/screenshot_04.webp",
+        dark: "/img/words_and_hammers/screenshot_04_dark.webp",
+        light: "/img/words_and_hammers/screenshot_04_light.webp",
         alt: {
-          en: "Player profile showing Forge Points and per-stage statistics.",
-          tr: "Forge Puanını ve bölümlere göre istatistikleri gösteren oyuncu profili.",
+          en: "Collect the stars: a stage finished with three stars and 260 points.",
+          tr: "Yıldızları topla: üç yıldız ve 260 puanla biten bir bölüm.",
         },
       },
       {
-        src: "/img/words_and_hammers/screenshot_05.webp",
+        dark: "/img/words_and_hammers/screenshot_05_dark.webp",
+        light: "/img/words_and_hammers/screenshot_05_light.webp",
         alt: {
-          en: "In-game tutorial welcoming the player and explaining the basics.",
-          tr: "Oyuncuyu karşılayan ve temel kuralları anlatan oyun içi eğitim.",
+          en: "Discover new stages: the home screen with the underwater stage up next.",
+          tr: "Yeni bölümler keşfet: ana sayfada sıradaki bölüm, Su Altı.",
+        },
+      },
+      {
+        dark: "/img/words_and_hammers/screenshot_06_dark.webp",
+        light: "/img/words_and_hammers/screenshot_06_light.webp",
+        alt: {
+          en: "Earn new hammers: the shop, where hammers are bought with emeralds.",
+          tr: "Yeni çekiçler kazan: zümrütle çekiç alınan dükkân.",
+        },
+      },
+      {
+        dark: "/img/words_and_hammers/screenshot_07_dark.webp",
+        light: "/img/words_and_hammers/screenshot_07_light.webp",
+        alt: {
+          en: "Polish your profile: avatar, Forge Points, stars and hammer collection.",
+          tr: "Profilini parlat: avatar, Forge Puanı, yıldızlar ve çekiç envanteri.",
+        },
+      },
+      {
+        dark: "/img/words_and_hammers/screenshot_08_dark.webp",
+        light: "/img/words_and_hammers/screenshot_08_light.webp",
+        alt: {
+          en: "Choose your theme: the settings screen, half dark and half light.",
+          tr: "Kendi temanı seç: yarısı koyu, yarısı açık ayarlar ekranı.",
         },
       },
     ],

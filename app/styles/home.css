@@ -159,6 +159,13 @@
   font-weight: 300;
   line-height: 1.8;
 }
+/* Yapay zekâ künyesi (studioCopy.aiUse). */
+.studio_ai_note {
+  margin-top: 20px;
+  margin-bottom: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-mute);
+}
 
 /* ══ İLETİŞİM ══ */
 .contact_grid {
