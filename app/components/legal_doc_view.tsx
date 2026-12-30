@@ -81,7 +81,7 @@ export function LegalDocView({ doc, lang, content }: LegalDocViewProps) {
   });
 
   return (
-    <div className="legal_doc" ref={rootRef}>
+    <div className="legal_doc" data-version={doc.version} ref={rootRef}>
       <div className="doc_header">
         <div className="doc_title">
           {content.docTitleLine1}

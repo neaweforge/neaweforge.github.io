@@ -1,0 +1,11 @@
+/* Uygulama görünümü: sayfa oyunun içinde (?view=app) yalnızca belgeyle açılır. */
+/* Kısıt: data-view'ı açılış betiği verir (lib/theme_lang.ts); başlık ve geri düğmesi oyunundur. */
+html[data-view="app"] { --nav_height: 0px; }
+
+[data-view="app"] .skip_link,
+[data-view="app"] .nav,
+[data-view="app"] footer,
+[data-view="app"] .legal_header,
+[data-view="app"] .tabs_nav { display: none; }
+
+[data-view="app"] .content { padding-block: 24px 40px; }

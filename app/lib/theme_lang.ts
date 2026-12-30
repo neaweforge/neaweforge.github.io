@@ -67,12 +67,19 @@ export function serverLang(): Lang {
   return "auto";
 }
 
-// Neden: <head> içinde ilk çizimden önce çalışır; kayıtlı tema ve dil titremeden uygulanır.
-// Kısıt: modülden import edemez, yukarıdaki mantıkla elle eş tutulur; <body> daha yoktur,
-// yalnızca <html> öğesine dokunur.
+// Neden: <head> içinde ilk çizimden önce çalışır; tema ve dil titremeden uygulanır.
+// Kısıt: import edemez, yukarıdaki mantıkla elle eş tutulur; <body> daha yok, yalnızca <html>'e dokunur.
+// bkz. NFDS neaweforgecom/nfsite_architecture.md → UYGULAMA GÖRÜNÜMÜ
 export const themeLangBootScript = `(function () {
-  var theme = localStorage.getItem(${JSON.stringify(THEME_KEY)}) || "auto";
-  var lang = localStorage.getItem(${JSON.stringify(LANG_KEY)}) || "auto";
+  var query = new URLSearchParams(location.search);
+  var inApp = query.get("view") === "app";
+  var asked = function (name, allowed) {
+    var value = inApp ? query.get(name) : null;
+    return allowed.indexOf(value) === -1 ? null : value;
+  };
+  var theme = asked("theme", ["dark", "light"]) || localStorage.getItem(${JSON.stringify(THEME_KEY)}) || "auto";
+  var lang = asked("lang", ["en", "tr"]) || localStorage.getItem(${JSON.stringify(LANG_KEY)}) || "auto";
+  if (inApp) document.documentElement.setAttribute("data-view", "app");
   document.documentElement.setAttribute("data-theme", theme);
   var effective = lang === "auto" ? (navigator.language.toLowerCase().indexOf("tr") === 0 ? "tr" : "en") : lang;
   document.documentElement.lang = effective;
