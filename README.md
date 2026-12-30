@@ -12,7 +12,7 @@
 
 ## ⚖️ Lisans
 
-**Telif hakkı © 2026 Sait Kaplan / Neawe Forge. Bütün hakları saklıdır.**
+**Telif hakkı © 2025-2027 Sait Kaplan / Neawe Forge. Bütün hakları saklıdır.**
 
 Bu proje açık kaynak **değildir**. Repoyu görmek ya da klonlamak, herhangi bir parçasını kullanma, kopyalama, değiştirme, dağıtma ya da sahiplenme hakkı **vermez**. Tam metin: [`LICENSE`](./LICENSE).
 
@@ -133,6 +133,6 @@ Adresler, ana sayfadaki kart ve site haritası kendiliğinden oluşur. Yasal bel
 
 **neaweforge.com** is the official website of Neawe Forge, an independent game studio: a fully static, bilingual (Turkish and English) site built with React, TypeScript, React Router and Vite, and published on GitHub Pages.
 
-**License:** Copyright © 2026 Sait Kaplan / Neawe Forge. All rights reserved. This is **not** an open-source project: viewing or cloning this repository grants no right to use, copy, modify or redistribute any part of it. Full terms in [`LICENSE`](./LICENSE).
+**License:** Copyright © 2025-2027 Sait Kaplan / Neawe Forge. All rights reserved. This is **not** an open-source project: viewing or cloning this repository grants no right to use, copy, modify or redistribute any part of it. Full terms in [`LICENSE`](./LICENSE).
 
 **Run:** `npm install`, then `npm run dev`.

@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer>
       <div className="footer_inner">
-        <div>© 2027 Neawe Forge</div>
+        <div>© 2025-2027 Neawe Forge</div>
         <ContactEmail />
         <Localized className="footer_trademarks" text={storeCopy.trademarks} />
       </div>
